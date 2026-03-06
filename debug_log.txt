@@ -1,0 +1,3 @@
+usage: python.exe -m inventory_agent.main [-h] [--model MODEL] [--debug]
+                                          [prompt]
+python.exe -m inventory_agent.main: error: unrecognized arguments: Which drugs are currently at a CRITICAL risk level of expiring? Tell me the projected financial wastage.\ 

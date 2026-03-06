@@ -1,0 +1,2819 @@
+{
+  "nodes": [
+    {
+      "id": "pharma_bronze.drug_master_1",
+      "type": "table",
+      "table": "pharma_bronze.drug_master",
+      "pk": "drug_id",
+      "description": "Master data table containing pharmaceutical drug information including classification, storage requirements, supplier details, and cost parameters. This is the central reference for all drug-related attributes used across inventory management, procurement, and regulatory compliance processes.",
+      "grain": {
+        "level": "One row per drug product",
+        "keys": [
+          "drug_id"
+        ]
+      },
+      "use_cases": [
+        "Drug catalog management and classification for inventory control",
+        "Supplier performance analysis and procurement planning",
+        "Regulatory compliance tracking for storage and cold chain requirements",
+        "Cost analysis and pricing optimization across drug categories"
+      ]
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot_2",
+      "type": "table",
+      "table": "pharma_bronze.inventory_snapshot",
+      "pk": "snapshot_id",
+      "description": "Point-in-time inventory snapshot capturing current stock levels, batch information, and expiry dates for each drug at each warehouse location. Recorded daily to track stock movements and enable trend analysis.",
+      "grain": {
+        "level": "One row per drug per batch per warehouse per snapshot date",
+        "keys": [
+          "drug_id",
+          "batch_id",
+          "warehouse_id",
+          "snapshot_date"
+        ]
+      },
+      "use_cases": [
+        "Monitor real-time stock levels and identify low-stock situations",
+        "Track batch-level expiry dates to minimize wastage from expired drugs",
+        "Analyze inventory trends over time for demand forecasting",
+        "Warehouse capacity planning and stock distribution optimization"
+      ]
+    },
+    {
+      "id": "pharma_bronze.demand_history_3",
+      "type": "table",
+      "table": "pharma_bronze.demand_history",
+      "pk": "demand_id",
+      "description": "Historical demand records capturing daily consumption volumes for each drug. Includes actual dispensed quantities, fulfilled orders, and backorder events. Used for demand forecasting and safety stock calculations.",
+      "grain": {
+        "level": "One row per drug per day",
+        "keys": [
+          "drug_id",
+          "demand_date"
+        ]
+      },
+      "use_cases": [
+        "Demand forecasting using historical consumption patterns",
+        "Safety stock calculation based on demand variability",
+        "Seasonal trend detection for proactive inventory planning",
+        "Service level analysis by tracking fulfilled vs backordered quantities"
+      ]
+    },
+    {
+      "id": "pharma_bronze.purchase_orders_4",
+      "type": "table",
+      "table": "pharma_bronze.purchase_orders",
+      "pk": "po_id",
+      "description": "Purchase order records for drug procurement. Tracks order placement, expected delivery, actual receipt, quantities, and costs. Enables lead time analysis and supplier reliability scoring.",
+      "grain": {
+        "level": "One row per purchase order line item",
+        "keys": [
+          "po_id",
+          "drug_id"
+        ]
+      },
+      "use_cases": [
+        "Procurement spend analysis by drug category and supplier",
+        "Lead time reliability tracking for supply chain optimization",
+        "Purchase order fulfillment monitoring and discrepancy detection",
+        "Supplier performance scorecards based on delivery accuracy and timing"
+      ]
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions_5",
+      "type": "table",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "pk": "decision_id",
+      "description": "Raw log of every RL agent ordering decision. Captures the full state vector, chosen action, recommended quantity, computed reward, and policy rationale. Used for policy auditing, reward analysis, and model retraining.",
+      "grain": {
+        "level": "One row per RL agent decision per drug",
+        "keys": [
+          "decision_id"
+        ]
+      },
+      "use_cases": [
+        "RL policy performance auditing and compliance review",
+        "Reward function analysis to identify optimization opportunities",
+        "Decision pattern detection across drug categories",
+        "Training data generation for PPO policy retraining"
+      ]
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched_6",
+      "type": "table",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "pk": "drug_id",
+      "description": "Enriched inventory view joining drug master data with latest inventory snapshot and demand statistics. Provides a single denormalized view of each drug's current status including stock ratio, days of supply, and risk classification.",
+      "grain": {
+        "level": "One row per drug with latest inventory and demand metrics",
+        "keys": [
+          "drug_id"
+        ]
+      },
+      "use_cases": [
+        "Real-time inventory dashboard with risk classification (NORMAL/WARNING/CRITICAL)",
+        "Automated reorder point monitoring and alert generation",
+        "Drug availability reporting for pharmacy and clinical teams",
+        "Inventory health scoring across the entire drug catalog"
+      ]
+    },
+    {
+      "id": "pharma_silver.demand_features_7",
+      "type": "table",
+      "table": "pharma_silver.demand_features",
+      "pk": "drug_id",
+      "description": "Aggregated demand features for each drug computed from demand_history. Includes rolling averages, standard deviations, coefficient of variation, and trend indicators. Direct input to the RL state vector.",
+      "grain": {
+        "level": "One row per drug with aggregated demand statistics",
+        "keys": [
+          "drug_id"
+        ]
+      },
+      "use_cases": [
+        "Demand volatility analysis for safety stock optimization",
+        "Trend detection (increasing/decreasing/stable) for proactive ordering",
+        "RL state vector construction from demand features",
+        "Seasonal pattern identification for inventory planning"
+      ]
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors_8",
+      "type": "table",
+      "table": "pharma_silver.rl_state_vectors",
+      "pk": "state_id",
+      "description": "Normalized RL state vectors computed from enriched inventory and demand features. Each row represents a drug's state at a point in time as a vector: [stock_ratio, expiry_ratio, demand_volatility, lead_time_ratio, days_since_last_order]. Direct input to the PPO policy network.",
+      "grain": {
+        "level": "One row per drug per decision timestamp",
+        "keys": [
+          "drug_id",
+          "computed_at"
+        ]
+      },
+      "use_cases": [
+        "PPO policy network input for real-time ordering decisions",
+        "State space visualization and clustering analysis",
+        "State transition tracking for policy evaluation",
+        "Feature importance analysis for reward function tuning"
+      ]
+    },
+    {
+      "id": "pharma_silver.procurement_performance_9",
+      "type": "table",
+      "table": "pharma_silver.procurement_performance",
+      "pk": "supplier_id",
+      "description": "Supplier-level procurement performance metrics aggregated from purchase orders. Includes average lead time, delivery reliability, cost variance, and order frequency.",
+      "grain": {
+        "level": "One row per supplier per drug category",
+        "keys": [
+          "supplier_id",
+          "drug_category"
+        ]
+      },
+      "use_cases": [
+        "Supplier reliability scoring for procurement decisions",
+        "Lead time variability analysis for safety stock tuning",
+        "Cost comparison across suppliers for same drug category",
+        "Procurement strategy optimization based on performance trends"
+      ]
+    },
+    {
+      "id": "pharma_gold.inventory_action_report_10",
+      "type": "table",
+      "table": "pharma_gold.inventory_action_report",
+      "pk": "report_id",
+      "description": "Final actionable inventory report combining risk analysis with RL ordering decisions. Each row represents a recommended action for a specific drug, including order quantities, estimated reward, financial impact, and priority level. Consumed by procurement teams and dashboards.",
+      "grain": {
+        "level": "One row per drug per audit cycle",
+        "keys": [
+          "report_id",
+          "drug_id",
+          "audit_date"
+        ]
+      },
+      "use_cases": [
+        "Executive dashboard showing prioritized ordering actions",
+        "Procurement team work queue with RL-backed recommendations",
+        "Financial impact analysis of proposed ordering decisions",
+        "Regulatory compliance reporting for drug availability and wastage"
+      ]
+    },
+    {
+      "id": "pharma_gold.wastage_kpi_11",
+      "type": "table",
+      "table": "pharma_gold.wastage_kpi",
+      "pk": "kpi_id",
+      "description": "Key performance indicators for pharmaceutical wastage tracking. Aggregates expiry-related losses, shortage events, and financial impact across all drugs and time periods. Used for management reporting and KPI dashboards.",
+      "grain": {
+        "level": "One row per drug per reporting period (weekly/monthly)",
+        "keys": [
+          "drug_id",
+          "period_start",
+          "period_end"
+        ]
+      },
+      "use_cases": [
+        "Management KPI dashboard for wastage rate and financial loss tracking",
+        "Drug category comparison for wastage reduction initiatives",
+        "RL policy effectiveness measurement by comparing pre/post wastage rates",
+        "Regulatory reporting on controlled substance disposal and expiry"
+      ]
+    },
+    {
+      "id": "pharma_bronze.drug_master.drug_id_1",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Unique identifier for the drug product (e.g., D001, D002)."
+    },
+    {
+      "id": "pharma_bronze.drug_master.name_2",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "name",
+      "data_type": "string",
+      "description": "Full drug name including dosage form (e.g., Amoxicillin 500mg)."
+    },
+    {
+      "id": "pharma_bronze.drug_master.category_3",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "category",
+      "data_type": "string",
+      "description": "Drug classification category (e.g., Antibiotic, Antidiabetic, Statin)."
+    },
+    {
+      "id": "pharma_bronze.drug_master.unit_4",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "unit",
+      "data_type": "string",
+      "description": "Unit of measure for stock counting (e.g., capsules, tablets, vials)."
+    },
+    {
+      "id": "pharma_bronze.drug_master.reorder_point_5",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "reorder_point",
+      "data_type": "integer",
+      "description": "Minimum stock level that triggers a reorder. Below this level, procurement action is required."
+    },
+    {
+      "id": "pharma_bronze.drug_master.max_stock_6",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "max_stock",
+      "data_type": "integer",
+      "description": "Maximum warehouse capacity for this drug in the unit of measure."
+    },
+    {
+      "id": "pharma_bronze.drug_master.unit_cost_7",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "unit_cost",
+      "data_type": "decimal(10,2)",
+      "description": "Purchase price per unit from the primary supplier."
+    },
+    {
+      "id": "pharma_bronze.drug_master.wastage_penalty_8",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "wastage_penalty_per_unit",
+      "data_type": "decimal(10,2)",
+      "description": "Financial penalty per unit of expired drug. Includes disposal costs, regulatory fines, and lost revenue."
+    },
+    {
+      "id": "pharma_bronze.drug_master.shortage_penalty_9",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "shortage_penalty_per_unit",
+      "data_type": "decimal(10,2)",
+      "description": "Financial penalty per unit of stockout. Includes patient impact, emergency procurement costs, and reputational damage."
+    },
+    {
+      "id": "pharma_bronze.drug_master.lead_time_days_10",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "lead_time_days",
+      "data_type": "integer",
+      "description": "Expected number of days between order placement and receipt from the primary supplier."
+    },
+    {
+      "id": "pharma_bronze.drug_master.storage_11",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "storage",
+      "data_type": "string",
+      "description": "Storage requirement (e.g., Room temperature 15-25\u00b0C, Refrigerated 2-8\u00b0C). Determines cold chain handling."
+    },
+    {
+      "id": "pharma_bronze.drug_master.supplier_12",
+      "type": "column",
+      "table": "pharma_bronze.drug_master",
+      "col_name": "supplier",
+      "data_type": "string",
+      "description": "Primary supplier name for procurement and performance tracking."
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot.snapshot_id_1",
+      "type": "column",
+      "table": "pharma_bronze.inventory_snapshot",
+      "col_name": "snapshot_id",
+      "data_type": "string",
+      "description": "Unique identifier for each inventory snapshot record."
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot.drug_id_2",
+      "type": "column",
+      "table": "pharma_bronze.inventory_snapshot",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Foreign key to drug_master. Identifies which drug this snapshot is for."
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot.batch_id_3",
+      "type": "column",
+      "table": "pharma_bronze.inventory_snapshot",
+      "col_name": "batch_id",
+      "data_type": "string",
+      "description": "Manufacturing batch identifier for traceability (DSCSA compliance)."
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot.current_stock_4",
+      "type": "column",
+      "table": "pharma_bronze.inventory_snapshot",
+      "col_name": "current_stock",
+      "data_type": "integer",
+      "description": "Number of units currently in stock for this drug-batch combination."
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot.expiry_date_5",
+      "type": "column",
+      "table": "pharma_bronze.inventory_snapshot",
+      "col_name": "expiry_date",
+      "data_type": "date",
+      "description": "Date after which the drug cannot be dispensed or sold per FDA 21 CFR Part 211."
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot.snapshot_date_6",
+      "type": "column",
+      "table": "pharma_bronze.inventory_snapshot",
+      "col_name": "snapshot_date",
+      "data_type": "date",
+      "description": "Date when this inventory count was recorded."
+    },
+    {
+      "id": "pharma_bronze.inventory_snapshot.warehouse_id_7",
+      "type": "column",
+      "table": "pharma_bronze.inventory_snapshot",
+      "col_name": "warehouse_id",
+      "data_type": "string",
+      "description": "Warehouse or storage location identifier."
+    },
+    {
+      "id": "pharma_bronze.demand_history.demand_id_1",
+      "type": "column",
+      "table": "pharma_bronze.demand_history",
+      "col_name": "demand_id",
+      "data_type": "string",
+      "description": "Unique identifier for each demand record."
+    },
+    {
+      "id": "pharma_bronze.demand_history.drug_id_2",
+      "type": "column",
+      "table": "pharma_bronze.demand_history",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Foreign key to drug_master."
+    },
+    {
+      "id": "pharma_bronze.demand_history.demand_date_3",
+      "type": "column",
+      "table": "pharma_bronze.demand_history",
+      "col_name": "demand_date",
+      "data_type": "date",
+      "description": "Date of the demand observation."
+    },
+    {
+      "id": "pharma_bronze.demand_history.quantity_dispensed_4",
+      "type": "column",
+      "table": "pharma_bronze.demand_history",
+      "col_name": "quantity_dispensed",
+      "data_type": "integer",
+      "description": "Number of units actually dispensed to patients or departments."
+    },
+    {
+      "id": "pharma_bronze.demand_history.quantity_ordered_5",
+      "type": "column",
+      "table": "pharma_bronze.demand_history",
+      "col_name": "quantity_ordered",
+      "data_type": "integer",
+      "description": "Number of units requested (may exceed dispensed if stockout occurred)."
+    },
+    {
+      "id": "pharma_bronze.demand_history.backorder_flag_6",
+      "type": "column",
+      "table": "pharma_bronze.demand_history",
+      "col_name": "backorder_flag",
+      "data_type": "boolean",
+      "description": "True if demand could not be fully met from current stock."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.po_id_1",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "po_id",
+      "data_type": "string",
+      "description": "Unique purchase order identifier."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.drug_id_2",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Foreign key to drug_master."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.supplier_id_3",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "supplier_id",
+      "data_type": "string",
+      "description": "Supplier who received the order."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.order_date_4",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "order_date",
+      "data_type": "date",
+      "description": "Date when the purchase order was placed."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.expected_delivery_5",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "expected_delivery",
+      "data_type": "date",
+      "description": "Expected delivery date based on supplier lead time."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.actual_delivery_6",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "actual_delivery",
+      "data_type": "date",
+      "description": "Actual delivery date. NULL if not yet received."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.quantity_ordered_7",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "quantity_ordered",
+      "data_type": "integer",
+      "description": "Number of units ordered."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.quantity_received_8",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "quantity_received",
+      "data_type": "integer",
+      "description": "Number of units actually received. May differ from ordered due to shortages."
+    },
+    {
+      "id": "pharma_bronze.purchase_orders.total_cost_9",
+      "type": "column",
+      "table": "pharma_bronze.purchase_orders",
+      "col_name": "total_cost",
+      "data_type": "decimal(12,2)",
+      "description": "Total purchase cost (quantity \u00d7 unit price)."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.decision_id_1",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "decision_id",
+      "data_type": "string",
+      "description": "Unique identifier for each RL agent decision."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.drug_id_2",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Drug for which the decision was made."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.decision_timestamp_3",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "decision_timestamp",
+      "data_type": "timestamp",
+      "description": "When the RL agent made this decision."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.state_vector_4",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "state_vector",
+      "data_type": "array<double>",
+      "description": "RL state vector: [stock_ratio, expiry_ratio, demand_volatility, lead_time_ratio, days_since_order]."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.action_5",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "action",
+      "data_type": "string",
+      "description": "RL action taken: URGENT_ORDER, STANDARD_ORDER, HOLD, REDUCE_ORDER, or DO_NOT_ORDER."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.order_qty_6",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "order_qty",
+      "data_type": "integer",
+      "description": "Recommended order quantity from the RL policy."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.reward_7",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "reward",
+      "data_type": "decimal(10,2)",
+      "description": "Computed reward: -(W \u00d7 wastage + S \u00d7 shortage + C \u00d7 order_qty)."
+    },
+    {
+      "id": "pharma_bronze.rl_agent_decisions.rationale_8",
+      "type": "column",
+      "table": "pharma_bronze.rl_agent_decisions",
+      "col_name": "rationale",
+      "data_type": "string",
+      "description": "Human-readable explanation of the RL policy decision."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.drug_id_1",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Unique drug identifier carried from drug_master."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.name_2",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "name",
+      "data_type": "string",
+      "description": "Drug name from drug_master."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.category_3",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "category",
+      "data_type": "string",
+      "description": "Drug category from drug_master."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.current_stock_4",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "current_stock",
+      "data_type": "integer",
+      "description": "Latest stock count from inventory_snapshot."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.stock_ratio_5",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "stock_ratio",
+      "data_type": "decimal(5,3)",
+      "description": "Derived: current_stock / max_stock. Ratio of current fill level."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.days_to_expiry_6",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "days_to_expiry",
+      "data_type": "integer",
+      "description": "Derived: datediff(expiry_date, current_date). Days remaining until expiry."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.days_of_supply_7",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "days_of_supply",
+      "data_type": "decimal(8,1)",
+      "description": "Derived: current_stock / daily_demand_avg. Days of demand covered by current stock."
+    },
+    {
+      "id": "pharma_silver.drug_inventory_enriched.risk_level_8",
+      "type": "column",
+      "table": "pharma_silver.drug_inventory_enriched",
+      "col_name": "risk_level",
+      "data_type": "string",
+      "description": "Derived risk classification: CRITICAL (expiry \u226410d), WARNING (expiry \u226430d or stock < reorder), NORMAL."
+    },
+    {
+      "id": "pharma_silver.demand_features.drug_id_1",
+      "type": "column",
+      "table": "pharma_silver.demand_features",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Drug identifier."
+    },
+    {
+      "id": "pharma_silver.demand_features.demand_avg_30d_2",
+      "type": "column",
+      "table": "pharma_silver.demand_features",
+      "col_name": "demand_avg_30d",
+      "data_type": "decimal(8,2)",
+      "description": "Rolling 30-day average of daily demand."
+    },
+    {
+      "id": "pharma_silver.demand_features.demand_std_30d_3",
+      "type": "column",
+      "table": "pharma_silver.demand_features",
+      "col_name": "demand_std_30d",
+      "data_type": "decimal(8,2)",
+      "description": "Rolling 30-day standard deviation of daily demand."
+    },
+    {
+      "id": "pharma_silver.demand_features.cv_30d_4",
+      "type": "column",
+      "table": "pharma_silver.demand_features",
+      "col_name": "cv_30d",
+      "data_type": "decimal(5,3)",
+      "description": "Derived: demand_std_30d / demand_avg_30d. Coefficient of variation (demand volatility)."
+    },
+    {
+      "id": "pharma_silver.demand_features.trend_indicator_5",
+      "type": "column",
+      "table": "pharma_silver.demand_features",
+      "col_name": "trend_indicator",
+      "data_type": "string",
+      "description": "Derived trend: INCREASING, DECREASING, or STABLE based on 7d vs 30d average comparison."
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors.state_id_1",
+      "type": "column",
+      "table": "pharma_silver.rl_state_vectors",
+      "col_name": "state_id",
+      "data_type": "string",
+      "description": "Unique state vector identifier."
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors.drug_id_2",
+      "type": "column",
+      "table": "pharma_silver.rl_state_vectors",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Drug identifier."
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors.computed_at_3",
+      "type": "column",
+      "table": "pharma_silver.rl_state_vectors",
+      "col_name": "computed_at",
+      "data_type": "timestamp",
+      "description": "When this state vector was computed."
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors.state_array_4",
+      "type": "column",
+      "table": "pharma_silver.rl_state_vectors",
+      "col_name": "state_array",
+      "data_type": "array<double>",
+      "description": "Normalized state vector: [stock_ratio, expiry_ratio, demand_volatility, lead_time_ratio, days_since_order]."
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors.stock_ratio_5",
+      "type": "column",
+      "table": "pharma_silver.rl_state_vectors",
+      "col_name": "stock_ratio",
+      "data_type": "decimal(5,3)",
+      "description": "Component 0: current_stock / max_stock."
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors.expiry_ratio_6",
+      "type": "column",
+      "table": "pharma_silver.rl_state_vectors",
+      "col_name": "expiry_ratio",
+      "data_type": "decimal(5,3)",
+      "description": "Component 1: days_to_expiry / 365."
+    },
+    {
+      "id": "pharma_silver.rl_state_vectors.demand_volatility_7",
+      "type": "column",
+      "table": "pharma_silver.rl_state_vectors",
+      "col_name": "demand_volatility",
+      "data_type": "decimal(5,3)",
+      "description": "Component 2: demand_std / demand_avg (coefficient of variation)."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.report_id_1",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "report_id",
+      "data_type": "string",
+      "description": "Unique report identifier."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.drug_id_2",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Drug identifier."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.audit_date_3",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "audit_date",
+      "data_type": "date",
+      "description": "Date of the inventory audit cycle."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.rl_action_4",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "rl_action",
+      "data_type": "string",
+      "description": "RL policy recommendation: URGENT_ORDER, STANDARD_ORDER, HOLD, REDUCE_ORDER, DO_NOT_ORDER."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.recommended_qty_5",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "recommended_qty",
+      "data_type": "integer",
+      "description": "RL-recommended order quantity."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.estimated_reward_6",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "estimated_reward",
+      "data_type": "decimal(10,2)",
+      "description": "Expected reward from the RL policy for this action."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.priority_7",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "priority",
+      "data_type": "string",
+      "description": "Action priority: P1 (CRITICAL), P2 (HIGH), P3 (MODERATE), P4 (LOW)."
+    },
+    {
+      "id": "pharma_gold.inventory_action_report.financial_impact_8",
+      "type": "column",
+      "table": "pharma_gold.inventory_action_report",
+      "col_name": "financial_impact",
+      "data_type": "decimal(12,2)",
+      "description": "Estimated total financial impact (wastage cost + shortage cost + order cost)."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.kpi_id_1",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "kpi_id",
+      "data_type": "string",
+      "description": "Unique KPI record identifier."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.drug_id_2",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "drug_id",
+      "data_type": "string",
+      "description": "Drug identifier."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.period_start_3",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "period_start",
+      "data_type": "date",
+      "description": "Start of the reporting period."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.period_end_4",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "period_end",
+      "data_type": "date",
+      "description": "End of the reporting period."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.units_expired_5",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "units_expired",
+      "data_type": "integer",
+      "description": "Total units that expired during this period."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.wastage_cost_6",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "wastage_cost",
+      "data_type": "decimal(12,2)",
+      "description": "Total financial loss from expired units."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.shortage_events_7",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "shortage_events",
+      "data_type": "integer",
+      "description": "Number of stockout events during this period."
+    },
+    {
+      "id": "pharma_gold.wastage_kpi.wastage_rate_8",
+      "type": "column",
+      "table": "pharma_gold.wastage_kpi",
+      "col_name": "wastage_rate",
+      "data_type": "decimal(5,4)",
+      "description": "Derived: units_expired / total_units_handled. Wastage percentage."
+    }
+  ],
+  "relationships": [
+    {
+      "src": "drug_master",
+      "dst": "inventory_snapshot",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "drug_master.drug_id = inventory_snapshot.drug_id",
+      "rationale": "Links drug master data to inventory snapshots for enrichment."
+    },
+    {
+      "src": "drug_master",
+      "dst": "demand_history",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "drug_master.drug_id = demand_history.drug_id",
+      "rationale": "Links drug master data to demand history for forecasting."
+    },
+    {
+      "src": "drug_master",
+      "dst": "purchase_orders",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "drug_master.drug_id = purchase_orders.drug_id",
+      "rationale": "Links drug master data to purchase orders for procurement analysis."
+    },
+    {
+      "src": "drug_master",
+      "dst": "rl_agent_decisions",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "drug_master.drug_id = rl_agent_decisions.drug_id",
+      "rationale": "Links drug master data to RL decisions for policy auditing."
+    },
+    {
+      "src": "inventory_snapshot",
+      "dst": "drug_inventory_enriched",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "inventory_snapshot.drug_id = drug_inventory_enriched.drug_id",
+      "rationale": "Latest snapshot feeds into the enriched inventory view."
+    },
+    {
+      "src": "demand_history",
+      "dst": "demand_features",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "demand_history.drug_id = demand_features.drug_id",
+      "rationale": "Demand history is aggregated into demand features for RL."
+    },
+    {
+      "src": "drug_inventory_enriched",
+      "dst": "rl_state_vectors",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "drug_inventory_enriched.drug_id = rl_state_vectors.drug_id",
+      "rationale": "Enriched inventory feeds into RL state vector computation."
+    },
+    {
+      "src": "demand_features",
+      "dst": "rl_state_vectors",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "demand_features.drug_id = rl_state_vectors.drug_id",
+      "rationale": "Demand features provide volatility component to the RL state vector."
+    },
+    {
+      "src": "rl_state_vectors",
+      "dst": "inventory_action_report",
+      "src_col": "drug_id",
+      "dst_col": "drug_id",
+      "type": "RELATED_TO",
+      "direction": "LEFT_TO_RIGHT",
+      "join_condition": "rl_state_vectors.drug_id = inventory_action_report.drug_id",
+      "rationale": "RL state vectors drive the action recommendations in the final report."
+    }
+  ],
+  "table_mappings": [
+    {
+      "source_tables": [
+        [
+          "main.pharma_bronze.drug_master",
+          "bronze"
+        ],
+        [
+          "main.pharma_bronze.inventory_snapshot",
+          "bronze"
+        ]
+      ],
+      "destination_table": [
+        "main.pharma_silver.drug_inventory_enriched",
+        "silver"
+      ]
+    },
+    {
+      "source_tables": [
+        [
+          "main.pharma_bronze.demand_history",
+          "bronze"
+        ]
+      ],
+      "destination_table": [
+        "main.pharma_silver.demand_features",
+        "silver"
+      ]
+    },
+    {
+      "source_tables": [
+        [
+          "main.pharma_silver.drug_inventory_enriched",
+          "silver"
+        ],
+        [
+          "main.pharma_silver.demand_features",
+          "silver"
+        ]
+      ],
+      "destination_table": [
+        "main.pharma_silver.rl_state_vectors",
+        "silver"
+      ]
+    },
+    {
+      "source_tables": [
+        [
+          "main.pharma_bronze.purchase_orders",
+          "bronze"
+        ],
+        [
+          "main.pharma_bronze.drug_master",
+          "bronze"
+        ]
+      ],
+      "destination_table": [
+        "main.pharma_silver.procurement_performance",
+        "silver"
+      ]
+    },
+    {
+      "source_tables": [
+        [
+          "main.pharma_silver.drug_inventory_enriched",
+          "silver"
+        ],
+        [
+          "main.pharma_silver.rl_state_vectors",
+          "silver"
+        ],
+        [
+          "main.pharma_bronze.rl_agent_decisions",
+          "bronze"
+        ]
+      ],
+      "destination_table": [
+        "main.pharma_gold.inventory_action_report",
+        "gold"
+      ]
+    },
+    {
+      "source_tables": [
+        [
+          "main.pharma_silver.drug_inventory_enriched",
+          "silver"
+        ],
+        [
+          "main.pharma_bronze.inventory_snapshot",
+          "bronze"
+        ]
+      ],
+      "destination_table": [
+        "main.pharma_gold.wastage_kpi",
+        "gold"
+      ]
+    }
+  ],
+  "column_mappings": [
+    {
+      "src_table": "main.pharma_bronze.drug_master",
+      "src_table_layer": "bronze",
+      "src_column": "drug_id",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "drug_id",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"drug_id\")",
+      "rationale": "Column passed through without change."
+    },
+    {
+      "src_table": "main.pharma_bronze.drug_master",
+      "src_table_layer": "bronze",
+      "src_column": "name",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "name",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"name\")",
+      "rationale": "Column passed through without change."
+    },
+    {
+      "src_table": "main.pharma_bronze.drug_master",
+      "src_table_layer": "bronze",
+      "src_column": "category",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "category",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"category\")",
+      "rationale": "Column passed through without change."
+    },
+    {
+      "src_table": "main.pharma_bronze.inventory_snapshot",
+      "src_table_layer": "bronze",
+      "src_column": "current_stock",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "current_stock",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"current_stock\")",
+      "rationale": "Latest snapshot stock count passed through."
+    },
+    {
+      "src_table": "main.pharma_bronze.inventory_snapshot",
+      "src_table_layer": "bronze",
+      "src_column": "current_stock",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "stock_ratio",
+      "transformation_type": "DERIVED",
+      "transform_expression": "col(\"current_stock\") / col(\"max_stock\")",
+      "rationale": "Stock ratio derived by dividing current stock by maximum warehouse capacity."
+    },
+    {
+      "src_table": "main.pharma_bronze.inventory_snapshot",
+      "src_table_layer": "bronze",
+      "src_column": "expiry_date",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "days_to_expiry",
+      "transformation_type": "DERIVED",
+      "transform_expression": "datediff(col(\"expiry_date\"), current_date())",
+      "rationale": "Days to expiry computed from expiry date minus current date."
+    },
+    {
+      "src_table": "main.pharma_bronze.inventory_snapshot",
+      "src_table_layer": "bronze",
+      "src_column": "current_stock",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "days_of_supply",
+      "transformation_type": "DERIVED",
+      "transform_expression": "col(\"current_stock\") / col(\"daily_demand_avg\")",
+      "rationale": "Days of supply derived from current stock divided by average daily demand from demand_features."
+    },
+    {
+      "src_table": "main.pharma_silver.drug_inventory_enriched",
+      "src_table_layer": "silver",
+      "src_column": "days_to_expiry",
+      "dst_table": "main.pharma_silver.drug_inventory_enriched",
+      "dst_table_layer": "silver",
+      "dst_column": "risk_level",
+      "transformation_type": "DERIVED",
+      "transform_expression": "when(col(\"days_to_expiry\") <= 10, lit(\"CRITICAL\")).when(col(\"days_to_expiry\") <= 30, lit(\"WARNING\")).otherwise(when(col(\"current_stock\") < col(\"reorder_point\"), lit(\"WARNING\")).otherwise(lit(\"NORMAL\")))",
+      "rationale": "Risk level classification based on days to expiry and stock vs reorder point thresholds."
+    },
+    {
+      "src_table": "main.pharma_bronze.demand_history",
+      "src_table_layer": "bronze",
+      "src_column": "quantity_dispensed",
+      "dst_table": "main.pharma_silver.demand_features",
+      "dst_table_layer": "silver",
+      "dst_column": "demand_avg_30d",
+      "transformation_type": "AGGREGATION",
+      "transform_expression": "pyspark_avg(col(\"quantity_dispensed\")).over(Window.partitionBy(\"drug_id\").orderBy(\"demand_date\").rowsBetween(-29, 0)).alias(\"demand_avg_30d\")",
+      "rationale": "Rolling 30-day average of daily demand using Spark Window function."
+    },
+    {
+      "src_table": "main.pharma_bronze.demand_history",
+      "src_table_layer": "bronze",
+      "src_column": "quantity_dispensed",
+      "dst_table": "main.pharma_silver.demand_features",
+      "dst_table_layer": "silver",
+      "dst_column": "demand_std_30d",
+      "transformation_type": "AGGREGATION",
+      "transform_expression": "pyspark_stddev(col(\"quantity_dispensed\")).over(Window.partitionBy(\"drug_id\").orderBy(\"demand_date\").rowsBetween(-29, 0)).alias(\"demand_std_30d\")",
+      "rationale": "Rolling 30-day standard deviation of daily demand using Spark Window function."
+    },
+    {
+      "src_table": "main.pharma_silver.demand_features",
+      "src_table_layer": "silver",
+      "src_column": "demand_std_30d",
+      "dst_table": "main.pharma_silver.demand_features",
+      "dst_table_layer": "silver",
+      "dst_column": "cv_30d",
+      "transformation_type": "DERIVED",
+      "transform_expression": "col(\"demand_std_30d\") / col(\"demand_avg_30d\")",
+      "rationale": "Coefficient of variation derived as standard deviation divided by mean demand."
+    },
+    {
+      "src_table": "main.pharma_silver.demand_features",
+      "src_table_layer": "silver",
+      "src_column": "demand_avg_30d",
+      "dst_table": "main.pharma_silver.demand_features",
+      "dst_table_layer": "silver",
+      "dst_column": "trend_indicator",
+      "transformation_type": "DERIVED",
+      "transform_expression": "when(col(\"demand_avg_7d\") > col(\"demand_avg_30d\") * 1.1, lit(\"INCREASING\")).when(col(\"demand_avg_7d\") < col(\"demand_avg_30d\") * 0.9, lit(\"DECREASING\")).otherwise(lit(\"STABLE\"))",
+      "rationale": "Trend derived by comparing 7-day average to 30-day average with 10% threshold."
+    },
+    {
+      "src_table": "main.pharma_silver.drug_inventory_enriched",
+      "src_table_layer": "silver",
+      "src_column": "stock_ratio",
+      "dst_table": "main.pharma_silver.rl_state_vectors",
+      "dst_table_layer": "silver",
+      "dst_column": "stock_ratio",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"stock_ratio\")",
+      "rationale": "Stock ratio passed directly from enriched inventory to RL state vector."
+    },
+    {
+      "src_table": "main.pharma_silver.drug_inventory_enriched",
+      "src_table_layer": "silver",
+      "src_column": "days_to_expiry",
+      "dst_table": "main.pharma_silver.rl_state_vectors",
+      "dst_table_layer": "silver",
+      "dst_column": "expiry_ratio",
+      "transformation_type": "DERIVED",
+      "transform_expression": "least(col(\"days_to_expiry\") / lit(365), lit(1.0))",
+      "rationale": "Expiry ratio normalized to [0, 1] by dividing days to expiry by 365, capped at 1.0."
+    },
+    {
+      "src_table": "main.pharma_silver.demand_features",
+      "src_table_layer": "silver",
+      "src_column": "cv_30d",
+      "dst_table": "main.pharma_silver.rl_state_vectors",
+      "dst_table_layer": "silver",
+      "dst_column": "demand_volatility",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"cv_30d\")",
+      "rationale": "Coefficient of variation from demand features used directly as demand volatility in RL state."
+    },
+    {
+      "src_table": "main.pharma_silver.drug_inventory_enriched",
+      "src_table_layer": "silver",
+      "src_column": "stock_ratio",
+      "dst_table": "main.pharma_silver.rl_state_vectors",
+      "dst_table_layer": "silver",
+      "dst_column": "state_array",
+      "transformation_type": "DERIVED",
+      "transform_expression": "array(col(\"stock_ratio\"), col(\"expiry_ratio\"), col(\"demand_volatility\"), col(\"lead_time_days\") / lit(14), col(\"days_since_last_order\") / lit(30))",
+      "rationale": "Full state vector assembled as array of normalized features for PPO policy input."
+    },
+    {
+      "src_table": "main.pharma_silver.rl_state_vectors",
+      "src_table_layer": "silver",
+      "src_column": "drug_id",
+      "dst_table": "main.pharma_gold.inventory_action_report",
+      "dst_table_layer": "gold",
+      "dst_column": "drug_id",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"drug_id\")",
+      "rationale": "Drug ID passed through to the action report."
+    },
+    {
+      "src_table": "main.pharma_bronze.rl_agent_decisions",
+      "src_table_layer": "bronze",
+      "src_column": "action",
+      "dst_table": "main.pharma_gold.inventory_action_report",
+      "dst_table_layer": "gold",
+      "dst_column": "rl_action",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"action\")",
+      "rationale": "RL action passed through from decision log."
+    },
+    {
+      "src_table": "main.pharma_bronze.rl_agent_decisions",
+      "src_table_layer": "bronze",
+      "src_column": "order_qty",
+      "dst_table": "main.pharma_gold.inventory_action_report",
+      "dst_table_layer": "gold",
+      "dst_column": "recommended_qty",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"order_qty\")",
+      "rationale": "Recommended order quantity from RL decision."
+    },
+    {
+      "src_table": "main.pharma_bronze.rl_agent_decisions",
+      "src_table_layer": "bronze",
+      "src_column": "reward",
+      "dst_table": "main.pharma_gold.inventory_action_report",
+      "dst_table_layer": "gold",
+      "dst_column": "estimated_reward",
+      "transformation_type": "DIRECT",
+      "transform_expression": "col(\"reward\")",
+      "rationale": "RL reward estimate passed to report."
+    },
+    {
+      "src_table": "main.pharma_silver.drug_inventory_enriched",
+      "src_table_layer": "silver",
+      "src_column": "risk_level",
+      "dst_table": "main.pharma_gold.inventory_action_report",
+      "dst_table_layer": "gold",
+      "dst_column": "priority",
+      "transformation_type": "DERIVED",
+      "transform_expression": "when(col(\"risk_level\") == \"CRITICAL\", lit(\"P1\")).when(col(\"risk_level\") == \"WARNING\", lit(\"P2\")).when(col(\"rl_action\") == \"URGENT_ORDER\", lit(\"P2\")).otherwise(lit(\"P4\"))",
+      "rationale": "Priority derived from risk level and RL action urgency."
+    },
+    {
+      "src_table": "main.pharma_bronze.rl_agent_decisions",
+      "src_table_layer": "bronze",
+      "src_column": "reward",
+      "dst_table": "main.pharma_gold.inventory_action_report",
+      "dst_table_layer": "gold",
+      "dst_column": "financial_impact",
+      "transformation_type": "DERIVED",
+      "transform_expression": "(col(\"wastage_penalty_per_unit\") * col(\"expected_wastage\")) + (col(\"shortage_penalty_per_unit\") * col(\"expected_shortage\")) + (col(\"unit_cost\") * col(\"order_qty\"))",
+      "rationale": "Financial impact computed as sum of wastage cost, shortage cost, and order cost components."
+    },
+    {
+      "src_table": "main.pharma_bronze.inventory_snapshot",
+      "src_table_layer": "bronze",
+      "src_column": "current_stock",
+      "dst_table": "main.pharma_gold.wastage_kpi",
+      "dst_table_layer": "gold",
+      "dst_column": "units_expired",
+      "transformation_type": "AGGREGATION",
+      "transform_expression": "pyspark_sum(when(col(\"expiry_date\") < current_date(), col(\"current_stock\")).otherwise(lit(0))).alias(\"units_expired\")",
+      "rationale": "Sum of stock where expiry date has passed within the reporting period."
+    }
+  ],
+  "data": {
+    "pharma_bronze.drug_master": [
+      {
+        "drug_id": "D001",
+        "name": "Amoxicillin 500mg",
+        "category": "Antibiotic",
+        "unit": "capsules",
+        "reorder_point": 150,
+        "max_stock": 500,
+        "unit_cost": 0.45,
+        "wastage_penalty_per_unit": 2.5,
+        "shortage_penalty_per_unit": 15.0,
+        "lead_time_days": 5,
+        "storage": "Room temperature (15-25\u00b0C)",
+        "supplier": "PharmaCorp India"
+      },
+      {
+        "drug_id": "D002",
+        "name": "Insulin Glargine 100U/mL",
+        "category": "Antidiabetic",
+        "unit": "vials",
+        "reorder_point": 80,
+        "max_stock": 200,
+        "unit_cost": 32.0,
+        "wastage_penalty_per_unit": 85.0,
+        "shortage_penalty_per_unit": 200.0,
+        "lead_time_days": 7,
+        "storage": "Refrigerated (2-8\u00b0C)",
+        "supplier": "Sanofi Global"
+      },
+      {
+        "drug_id": "D003",
+        "name": "Paracetamol 500mg",
+        "category": "Analgesic",
+        "unit": "tablets",
+        "reorder_point": 300,
+        "max_stock": 2000,
+        "unit_cost": 0.08,
+        "wastage_penalty_per_unit": 0.5,
+        "shortage_penalty_per_unit": 5.0,
+        "lead_time_days": 3,
+        "storage": "Room temperature (15-25\u00b0C)",
+        "supplier": "Generic Pharma Ltd"
+      },
+      {
+        "drug_id": "D004",
+        "name": "Metformin 850mg",
+        "category": "Antidiabetic",
+        "unit": "tablets",
+        "reorder_point": 100,
+        "max_stock": 400,
+        "unit_cost": 0.12,
+        "wastage_penalty_per_unit": 1.5,
+        "shortage_penalty_per_unit": 10.0,
+        "lead_time_days": 3,
+        "storage": "Room temperature (15-25\u00b0C)",
+        "supplier": "PharmaCorp India"
+      },
+      {
+        "drug_id": "D005",
+        "name": "Atorvastatin 20mg",
+        "category": "Statin",
+        "unit": "tablets",
+        "reorder_point": 120,
+        "max_stock": 600,
+        "unit_cost": 0.25,
+        "wastage_penalty_per_unit": 1.0,
+        "shortage_penalty_per_unit": 8.0,
+        "lead_time_days": 4,
+        "storage": "Room temperature (15-25\u00b0C)",
+        "supplier": "Cipla Generics"
+      }
+    ],
+    "pharma_bronze.inventory_snapshot": [
+      {
+        "snapshot_id": "SNP-001",
+        "drug_id": "D001",
+        "batch_id": "B-AMX-2025-03",
+        "current_stock": 320,
+        "expiry_date": "2026-03-17",
+        "snapshot_date": "2026-03-05",
+        "warehouse_id": "WH-CENTRAL"
+      },
+      {
+        "snapshot_id": "SNP-002",
+        "drug_id": "D002",
+        "batch_id": "B-INS-2025-01",
+        "current_stock": 55,
+        "expiry_date": "2026-05-04",
+        "snapshot_date": "2026-03-05",
+        "warehouse_id": "WH-COLDCHAIN"
+      },
+      {
+        "snapshot_id": "SNP-003",
+        "drug_id": "D003",
+        "batch_id": "B-PCM-2025-02",
+        "current_stock": 1200,
+        "expiry_date": "2026-09-01",
+        "snapshot_date": "2026-03-05",
+        "warehouse_id": "WH-CENTRAL"
+      },
+      {
+        "snapshot_id": "SNP-004",
+        "drug_id": "D004",
+        "batch_id": "B-MET-2025-04",
+        "current_stock": 90,
+        "expiry_date": "2026-03-13",
+        "snapshot_date": "2026-03-05",
+        "warehouse_id": "WH-CENTRAL"
+      },
+      {
+        "snapshot_id": "SNP-005",
+        "drug_id": "D005",
+        "batch_id": "B-ATV-2024-12",
+        "current_stock": 400,
+        "expiry_date": "2027-03-05",
+        "snapshot_date": "2026-03-05",
+        "warehouse_id": "WH-CENTRAL"
+      }
+    ],
+    "pharma_bronze.demand_history": [
+      {
+        "demand_id": "DEM-D001-29",
+        "drug_id": "D001",
+        "demand_date": "2026-02-04",
+        "quantity_dispensed": 29,
+        "quantity_ordered": 29,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-28",
+        "drug_id": "D001",
+        "demand_date": "2026-02-05",
+        "quantity_dispensed": 29,
+        "quantity_ordered": 29,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-27",
+        "drug_id": "D001",
+        "demand_date": "2026-02-06",
+        "quantity_dispensed": 29,
+        "quantity_ordered": 29,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-26",
+        "drug_id": "D001",
+        "demand_date": "2026-02-07",
+        "quantity_dispensed": 36,
+        "quantity_ordered": 36,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-25",
+        "drug_id": "D001",
+        "demand_date": "2026-02-08",
+        "quantity_dispensed": 29,
+        "quantity_ordered": 29,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-24",
+        "drug_id": "D001",
+        "demand_date": "2026-02-09",
+        "quantity_dispensed": 18,
+        "quantity_ordered": 18,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-23",
+        "drug_id": "D001",
+        "demand_date": "2026-02-10",
+        "quantity_dispensed": 33,
+        "quantity_ordered": 33,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-22",
+        "drug_id": "D001",
+        "demand_date": "2026-02-11",
+        "quantity_dispensed": 28,
+        "quantity_ordered": 28,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-21",
+        "drug_id": "D001",
+        "demand_date": "2026-02-12",
+        "quantity_dispensed": 28,
+        "quantity_ordered": 28,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-20",
+        "drug_id": "D001",
+        "demand_date": "2026-02-13",
+        "quantity_dispensed": 31,
+        "quantity_ordered": 31,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-19",
+        "drug_id": "D001",
+        "demand_date": "2026-02-14",
+        "quantity_dispensed": 32,
+        "quantity_ordered": 32,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-18",
+        "drug_id": "D001",
+        "demand_date": "2026-02-15",
+        "quantity_dispensed": 39,
+        "quantity_ordered": 39,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-17",
+        "drug_id": "D001",
+        "demand_date": "2026-02-16",
+        "quantity_dispensed": 35,
+        "quantity_ordered": 35,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-16",
+        "drug_id": "D001",
+        "demand_date": "2026-02-17",
+        "quantity_dispensed": 31,
+        "quantity_ordered": 31,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-15",
+        "drug_id": "D001",
+        "demand_date": "2026-02-18",
+        "quantity_dispensed": 24,
+        "quantity_ordered": 24,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-14",
+        "drug_id": "D001",
+        "demand_date": "2026-02-19",
+        "quantity_dispensed": 22,
+        "quantity_ordered": 22,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-13",
+        "drug_id": "D001",
+        "demand_date": "2026-02-20",
+        "quantity_dispensed": 32,
+        "quantity_ordered": 32,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-12",
+        "drug_id": "D001",
+        "demand_date": "2026-02-21",
+        "quantity_dispensed": 40,
+        "quantity_ordered": 40,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-11",
+        "drug_id": "D001",
+        "demand_date": "2026-02-22",
+        "quantity_dispensed": 30,
+        "quantity_ordered": 30,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-10",
+        "drug_id": "D001",
+        "demand_date": "2026-02-23",
+        "quantity_dispensed": 29,
+        "quantity_ordered": 29,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-09",
+        "drug_id": "D001",
+        "demand_date": "2026-02-24",
+        "quantity_dispensed": 34,
+        "quantity_ordered": 34,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-08",
+        "drug_id": "D001",
+        "demand_date": "2026-02-25",
+        "quantity_dispensed": 18,
+        "quantity_ordered": 18,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-07",
+        "drug_id": "D001",
+        "demand_date": "2026-02-26",
+        "quantity_dispensed": 28,
+        "quantity_ordered": 28,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-06",
+        "drug_id": "D001",
+        "demand_date": "2026-02-27",
+        "quantity_dispensed": 34,
+        "quantity_ordered": 34,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-05",
+        "drug_id": "D001",
+        "demand_date": "2026-02-28",
+        "quantity_dispensed": 37,
+        "quantity_ordered": 37,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-04",
+        "drug_id": "D001",
+        "demand_date": "2026-03-01",
+        "quantity_dispensed": 28,
+        "quantity_ordered": 28,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-03",
+        "drug_id": "D001",
+        "demand_date": "2026-03-02",
+        "quantity_dispensed": 33,
+        "quantity_ordered": 33,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-02",
+        "drug_id": "D001",
+        "demand_date": "2026-03-03",
+        "quantity_dispensed": 32,
+        "quantity_ordered": 32,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-01",
+        "drug_id": "D001",
+        "demand_date": "2026-03-04",
+        "quantity_dispensed": 36,
+        "quantity_ordered": 36,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D001-00",
+        "drug_id": "D001",
+        "demand_date": "2026-03-05",
+        "quantity_dispensed": 21,
+        "quantity_ordered": 21,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-29",
+        "drug_id": "D002",
+        "demand_date": "2026-02-04",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-28",
+        "drug_id": "D002",
+        "demand_date": "2026-02-05",
+        "quantity_dispensed": 3,
+        "quantity_ordered": 3,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-27",
+        "drug_id": "D002",
+        "demand_date": "2026-02-06",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-26",
+        "drug_id": "D002",
+        "demand_date": "2026-02-07",
+        "quantity_dispensed": 11,
+        "quantity_ordered": 11,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-25",
+        "drug_id": "D002",
+        "demand_date": "2026-02-08",
+        "quantity_dispensed": 11,
+        "quantity_ordered": 11,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-24",
+        "drug_id": "D002",
+        "demand_date": "2026-02-09",
+        "quantity_dispensed": 3,
+        "quantity_ordered": 5,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D002-23",
+        "drug_id": "D002",
+        "demand_date": "2026-02-10",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-22",
+        "drug_id": "D002",
+        "demand_date": "2026-02-11",
+        "quantity_dispensed": 0,
+        "quantity_ordered": 0,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-21",
+        "drug_id": "D002",
+        "demand_date": "2026-02-12",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-20",
+        "drug_id": "D002",
+        "demand_date": "2026-02-13",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-19",
+        "drug_id": "D002",
+        "demand_date": "2026-02-14",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-18",
+        "drug_id": "D002",
+        "demand_date": "2026-02-15",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-17",
+        "drug_id": "D002",
+        "demand_date": "2026-02-16",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-16",
+        "drug_id": "D002",
+        "demand_date": "2026-02-17",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-15",
+        "drug_id": "D002",
+        "demand_date": "2026-02-18",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-14",
+        "drug_id": "D002",
+        "demand_date": "2026-02-19",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-13",
+        "drug_id": "D002",
+        "demand_date": "2026-02-20",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-12",
+        "drug_id": "D002",
+        "demand_date": "2026-02-21",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 11,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D002-11",
+        "drug_id": "D002",
+        "demand_date": "2026-02-22",
+        "quantity_dispensed": 4,
+        "quantity_ordered": 9,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D002-10",
+        "drug_id": "D002",
+        "demand_date": "2026-02-23",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-09",
+        "drug_id": "D002",
+        "demand_date": "2026-02-24",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-08",
+        "drug_id": "D002",
+        "demand_date": "2026-02-25",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-07",
+        "drug_id": "D002",
+        "demand_date": "2026-02-26",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-06",
+        "drug_id": "D002",
+        "demand_date": "2026-02-27",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-05",
+        "drug_id": "D002",
+        "demand_date": "2026-02-28",
+        "quantity_dispensed": 8,
+        "quantity_ordered": 8,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-04",
+        "drug_id": "D002",
+        "demand_date": "2026-03-01",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-03",
+        "drug_id": "D002",
+        "demand_date": "2026-03-02",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-02",
+        "drug_id": "D002",
+        "demand_date": "2026-03-03",
+        "quantity_dispensed": 17,
+        "quantity_ordered": 18,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D002-01",
+        "drug_id": "D002",
+        "demand_date": "2026-03-04",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D002-00",
+        "drug_id": "D002",
+        "demand_date": "2026-03-05",
+        "quantity_dispensed": 7,
+        "quantity_ordered": 7,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-29",
+        "drug_id": "D003",
+        "demand_date": "2026-02-04",
+        "quantity_dispensed": 38,
+        "quantity_ordered": 38,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-28",
+        "drug_id": "D003",
+        "demand_date": "2026-02-05",
+        "quantity_dispensed": 42,
+        "quantity_ordered": 42,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-27",
+        "drug_id": "D003",
+        "demand_date": "2026-02-06",
+        "quantity_dispensed": 36,
+        "quantity_ordered": 36,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-26",
+        "drug_id": "D003",
+        "demand_date": "2026-02-07",
+        "quantity_dispensed": 40,
+        "quantity_ordered": 40,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-25",
+        "drug_id": "D003",
+        "demand_date": "2026-02-08",
+        "quantity_dispensed": 50,
+        "quantity_ordered": 50,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-24",
+        "drug_id": "D003",
+        "demand_date": "2026-02-09",
+        "quantity_dispensed": 69,
+        "quantity_ordered": 69,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-23",
+        "drug_id": "D003",
+        "demand_date": "2026-02-10",
+        "quantity_dispensed": 71,
+        "quantity_ordered": 71,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-22",
+        "drug_id": "D003",
+        "demand_date": "2026-02-11",
+        "quantity_dispensed": 42,
+        "quantity_ordered": 42,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-21",
+        "drug_id": "D003",
+        "demand_date": "2026-02-12",
+        "quantity_dispensed": 73,
+        "quantity_ordered": 73,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-20",
+        "drug_id": "D003",
+        "demand_date": "2026-02-13",
+        "quantity_dispensed": 71,
+        "quantity_ordered": 71,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-19",
+        "drug_id": "D003",
+        "demand_date": "2026-02-14",
+        "quantity_dispensed": 50,
+        "quantity_ordered": 50,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-18",
+        "drug_id": "D003",
+        "demand_date": "2026-02-15",
+        "quantity_dispensed": 24,
+        "quantity_ordered": 24,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-17",
+        "drug_id": "D003",
+        "demand_date": "2026-02-16",
+        "quantity_dispensed": 43,
+        "quantity_ordered": 43,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-16",
+        "drug_id": "D003",
+        "demand_date": "2026-02-17",
+        "quantity_dispensed": 61,
+        "quantity_ordered": 61,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-15",
+        "drug_id": "D003",
+        "demand_date": "2026-02-18",
+        "quantity_dispensed": 51,
+        "quantity_ordered": 51,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-14",
+        "drug_id": "D003",
+        "demand_date": "2026-02-19",
+        "quantity_dispensed": 51,
+        "quantity_ordered": 51,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-13",
+        "drug_id": "D003",
+        "demand_date": "2026-02-20",
+        "quantity_dispensed": 46,
+        "quantity_ordered": 46,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-12",
+        "drug_id": "D003",
+        "demand_date": "2026-02-21",
+        "quantity_dispensed": 26,
+        "quantity_ordered": 26,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-11",
+        "drug_id": "D003",
+        "demand_date": "2026-02-22",
+        "quantity_dispensed": 75,
+        "quantity_ordered": 75,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-10",
+        "drug_id": "D003",
+        "demand_date": "2026-02-23",
+        "quantity_dispensed": 46,
+        "quantity_ordered": 46,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-09",
+        "drug_id": "D003",
+        "demand_date": "2026-02-24",
+        "quantity_dispensed": 43,
+        "quantity_ordered": 43,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-08",
+        "drug_id": "D003",
+        "demand_date": "2026-02-25",
+        "quantity_dispensed": 50,
+        "quantity_ordered": 50,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-07",
+        "drug_id": "D003",
+        "demand_date": "2026-02-26",
+        "quantity_dispensed": 30,
+        "quantity_ordered": 30,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-06",
+        "drug_id": "D003",
+        "demand_date": "2026-02-27",
+        "quantity_dispensed": 30,
+        "quantity_ordered": 30,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-05",
+        "drug_id": "D003",
+        "demand_date": "2026-02-28",
+        "quantity_dispensed": 40,
+        "quantity_ordered": 40,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-04",
+        "drug_id": "D003",
+        "demand_date": "2026-03-01",
+        "quantity_dispensed": 50,
+        "quantity_ordered": 50,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-03",
+        "drug_id": "D003",
+        "demand_date": "2026-03-02",
+        "quantity_dispensed": 44,
+        "quantity_ordered": 44,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-02",
+        "drug_id": "D003",
+        "demand_date": "2026-03-03",
+        "quantity_dispensed": 56,
+        "quantity_ordered": 56,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-01",
+        "drug_id": "D003",
+        "demand_date": "2026-03-04",
+        "quantity_dispensed": 82,
+        "quantity_ordered": 82,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D003-00",
+        "drug_id": "D003",
+        "demand_date": "2026-03-05",
+        "quantity_dispensed": 40,
+        "quantity_ordered": 40,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-29",
+        "drug_id": "D004",
+        "demand_date": "2026-02-04",
+        "quantity_dispensed": 8,
+        "quantity_ordered": 8,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-28",
+        "drug_id": "D004",
+        "demand_date": "2026-02-05",
+        "quantity_dispensed": 2,
+        "quantity_ordered": 5,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D004-27",
+        "drug_id": "D004",
+        "demand_date": "2026-02-06",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-26",
+        "drug_id": "D004",
+        "demand_date": "2026-02-07",
+        "quantity_dispensed": 0,
+        "quantity_ordered": 3,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D004-25",
+        "drug_id": "D004",
+        "demand_date": "2026-02-08",
+        "quantity_dispensed": 7,
+        "quantity_ordered": 7,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-24",
+        "drug_id": "D004",
+        "demand_date": "2026-02-09",
+        "quantity_dispensed": 1,
+        "quantity_ordered": 6,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D004-23",
+        "drug_id": "D004",
+        "demand_date": "2026-02-10",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-22",
+        "drug_id": "D004",
+        "demand_date": "2026-02-11",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-21",
+        "drug_id": "D004",
+        "demand_date": "2026-02-12",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-20",
+        "drug_id": "D004",
+        "demand_date": "2026-02-13",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-19",
+        "drug_id": "D004",
+        "demand_date": "2026-02-14",
+        "quantity_dispensed": 3,
+        "quantity_ordered": 3,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-18",
+        "drug_id": "D004",
+        "demand_date": "2026-02-15",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-17",
+        "drug_id": "D004",
+        "demand_date": "2026-02-16",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-16",
+        "drug_id": "D004",
+        "demand_date": "2026-02-17",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-15",
+        "drug_id": "D004",
+        "demand_date": "2026-02-18",
+        "quantity_dispensed": 7,
+        "quantity_ordered": 7,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-14",
+        "drug_id": "D004",
+        "demand_date": "2026-02-19",
+        "quantity_dispensed": 7,
+        "quantity_ordered": 7,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-13",
+        "drug_id": "D004",
+        "demand_date": "2026-02-20",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 6,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D004-12",
+        "drug_id": "D004",
+        "demand_date": "2026-02-21",
+        "quantity_dispensed": 7,
+        "quantity_ordered": 7,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-11",
+        "drug_id": "D004",
+        "demand_date": "2026-02-22",
+        "quantity_dispensed": 7,
+        "quantity_ordered": 9,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D004-10",
+        "drug_id": "D004",
+        "demand_date": "2026-02-23",
+        "quantity_dispensed": 4,
+        "quantity_ordered": 4,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-09",
+        "drug_id": "D004",
+        "demand_date": "2026-02-24",
+        "quantity_dispensed": 4,
+        "quantity_ordered": 4,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-08",
+        "drug_id": "D004",
+        "demand_date": "2026-02-25",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-07",
+        "drug_id": "D004",
+        "demand_date": "2026-02-26",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-06",
+        "drug_id": "D004",
+        "demand_date": "2026-02-27",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-05",
+        "drug_id": "D004",
+        "demand_date": "2026-02-28",
+        "quantity_dispensed": 8,
+        "quantity_ordered": 8,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-04",
+        "drug_id": "D004",
+        "demand_date": "2026-03-01",
+        "quantity_dispensed": 8,
+        "quantity_ordered": 8,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-03",
+        "drug_id": "D004",
+        "demand_date": "2026-03-02",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-02",
+        "drug_id": "D004",
+        "demand_date": "2026-03-03",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-01",
+        "drug_id": "D004",
+        "demand_date": "2026-03-04",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D004-00",
+        "drug_id": "D004",
+        "demand_date": "2026-03-05",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 7,
+        "backorder_flag": true
+      },
+      {
+        "demand_id": "DEM-D005-29",
+        "drug_id": "D005",
+        "demand_date": "2026-02-04",
+        "quantity_dispensed": 14,
+        "quantity_ordered": 14,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-28",
+        "drug_id": "D005",
+        "demand_date": "2026-02-05",
+        "quantity_dispensed": 16,
+        "quantity_ordered": 16,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-27",
+        "drug_id": "D005",
+        "demand_date": "2026-02-06",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-26",
+        "drug_id": "D005",
+        "demand_date": "2026-02-07",
+        "quantity_dispensed": 14,
+        "quantity_ordered": 14,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-25",
+        "drug_id": "D005",
+        "demand_date": "2026-02-08",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-24",
+        "drug_id": "D005",
+        "demand_date": "2026-02-09",
+        "quantity_dispensed": 21,
+        "quantity_ordered": 21,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-23",
+        "drug_id": "D005",
+        "demand_date": "2026-02-10",
+        "quantity_dispensed": 5,
+        "quantity_ordered": 5,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-22",
+        "drug_id": "D005",
+        "demand_date": "2026-02-11",
+        "quantity_dispensed": 15,
+        "quantity_ordered": 15,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-21",
+        "drug_id": "D005",
+        "demand_date": "2026-02-12",
+        "quantity_dispensed": 11,
+        "quantity_ordered": 11,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-20",
+        "drug_id": "D005",
+        "demand_date": "2026-02-13",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-19",
+        "drug_id": "D005",
+        "demand_date": "2026-02-14",
+        "quantity_dispensed": 20,
+        "quantity_ordered": 20,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-18",
+        "drug_id": "D005",
+        "demand_date": "2026-02-15",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-17",
+        "drug_id": "D005",
+        "demand_date": "2026-02-16",
+        "quantity_dispensed": 21,
+        "quantity_ordered": 21,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-16",
+        "drug_id": "D005",
+        "demand_date": "2026-02-17",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-15",
+        "drug_id": "D005",
+        "demand_date": "2026-02-18",
+        "quantity_dispensed": 13,
+        "quantity_ordered": 13,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-14",
+        "drug_id": "D005",
+        "demand_date": "2026-02-19",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-13",
+        "drug_id": "D005",
+        "demand_date": "2026-02-20",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-12",
+        "drug_id": "D005",
+        "demand_date": "2026-02-21",
+        "quantity_dispensed": 12,
+        "quantity_ordered": 12,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-11",
+        "drug_id": "D005",
+        "demand_date": "2026-02-22",
+        "quantity_dispensed": 11,
+        "quantity_ordered": 11,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-10",
+        "drug_id": "D005",
+        "demand_date": "2026-02-23",
+        "quantity_dispensed": 13,
+        "quantity_ordered": 13,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-09",
+        "drug_id": "D005",
+        "demand_date": "2026-02-24",
+        "quantity_dispensed": 4,
+        "quantity_ordered": 4,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-08",
+        "drug_id": "D005",
+        "demand_date": "2026-02-25",
+        "quantity_dispensed": 20,
+        "quantity_ordered": 20,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-07",
+        "drug_id": "D005",
+        "demand_date": "2026-02-26",
+        "quantity_dispensed": 11,
+        "quantity_ordered": 11,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-06",
+        "drug_id": "D005",
+        "demand_date": "2026-02-27",
+        "quantity_dispensed": 19,
+        "quantity_ordered": 19,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-05",
+        "drug_id": "D005",
+        "demand_date": "2026-02-28",
+        "quantity_dispensed": 8,
+        "quantity_ordered": 8,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-04",
+        "drug_id": "D005",
+        "demand_date": "2026-03-01",
+        "quantity_dispensed": 13,
+        "quantity_ordered": 13,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-03",
+        "drug_id": "D005",
+        "demand_date": "2026-03-02",
+        "quantity_dispensed": 25,
+        "quantity_ordered": 25,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-02",
+        "drug_id": "D005",
+        "demand_date": "2026-03-03",
+        "quantity_dispensed": 9,
+        "quantity_ordered": 9,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-01",
+        "drug_id": "D005",
+        "demand_date": "2026-03-04",
+        "quantity_dispensed": 6,
+        "quantity_ordered": 6,
+        "backorder_flag": false
+      },
+      {
+        "demand_id": "DEM-D005-00",
+        "drug_id": "D005",
+        "demand_date": "2026-03-05",
+        "quantity_dispensed": 10,
+        "quantity_ordered": 10,
+        "backorder_flag": false
+      }
+    ],
+    "pharma_bronze.purchase_orders": [
+      {
+        "po_id": "PO-2025-001",
+        "drug_id": "D001",
+        "supplier_id": "SUP-PCI",
+        "order_date": "2026-02-18",
+        "expected_delivery": "2026-02-23",
+        "actual_delivery": "2026-02-24",
+        "quantity_ordered": 200,
+        "quantity_received": 200,
+        "total_cost": 90.0
+      },
+      {
+        "po_id": "PO-2025-002",
+        "drug_id": "D002",
+        "supplier_id": "SUP-SAN",
+        "order_date": "2026-02-13",
+        "expected_delivery": "2026-02-20",
+        "actual_delivery": "2026-02-21",
+        "quantity_ordered": 50,
+        "quantity_received": 48,
+        "total_cost": 1536.0
+      },
+      {
+        "po_id": "PO-2025-003",
+        "drug_id": "D003",
+        "supplier_id": "SUP-GPL",
+        "order_date": "2026-02-23",
+        "expected_delivery": "2026-02-26",
+        "actual_delivery": "2026-02-26",
+        "quantity_ordered": 500,
+        "quantity_received": 500,
+        "total_cost": 40.0
+      },
+      {
+        "po_id": "PO-2025-004",
+        "drug_id": "D004",
+        "supplier_id": "SUP-PCI",
+        "order_date": "2026-02-08",
+        "expected_delivery": "2026-02-11",
+        "actual_delivery": "2026-02-12",
+        "quantity_ordered": 150,
+        "quantity_received": 150,
+        "total_cost": 18.0
+      },
+      {
+        "po_id": "PO-2025-005",
+        "drug_id": "D005",
+        "supplier_id": "SUP-CIP",
+        "order_date": "2026-02-03",
+        "expected_delivery": "2026-02-07",
+        "actual_delivery": "2026-02-07",
+        "quantity_ordered": 300,
+        "quantity_received": 300,
+        "total_cost": 75.0
+      }
+    ],
+    "pharma_bronze.rl_agent_decisions": [
+      {
+        "decision_id": "RLD-D001-202603052041",
+        "drug_id": "D001",
+        "decision_timestamp": "2026-03-05T20:41:49.838562",
+        "state_vector": [
+          0.64,
+          0.03,
+          0.183,
+          0.357,
+          0.5
+        ],
+        "action": "HOLD",
+        "order_qty": 0,
+        "reward": -0.0,
+        "rationale": "Stock covers 11 days. Shelf life 11 days. No action needed."
+      },
+      {
+        "decision_id": "RLD-D004-202603052041",
+        "drug_id": "D004",
+        "decision_timestamp": "2026-03-05T20:41:49.838562",
+        "state_vector": [
+          0.225,
+          0.019,
+          0.403,
+          0.214,
+          0.5
+        ],
+        "action": "DO_NOT_ORDER",
+        "order_qty": 0,
+        "reward": -73.78,
+        "rationale": "Stock (90) exceeds projected demand before expiry (41 units in 7 days). ~49 units will be wasted."
+      },
+      {
+        "decision_id": "RLD-D004-202603061233",
+        "drug_id": "D004",
+        "decision_timestamp": "2026-03-06T12:33:00.752590",
+        "state_vector": [
+          0.225,
+          0.016,
+          0.403,
+          0.214,
+          0.5
+        ],
+        "action": "DO_NOT_ORDER",
+        "order_qty": 0,
+        "reward": -82.53,
+        "rationale": "PPO neural network decision based on state [stock=22.5%, expiry=6d, volatility=40.3%]. Ordering would increase wastage risk. Hold current position."
+      },
+      {
+        "decision_id": "RLD-D002-202603061233",
+        "drug_id": "D002",
+        "decision_timestamp": "2026-03-06T12:33:00.752590",
+        "state_vector": [
+          0.275,
+          0.159,
+          0.43,
+          0.5,
+          0.5
+        ],
+        "action": "URGENT_ORDER",
+        "order_qty": 33,
+        "reward": -1536.0,
+        "rationale": "PPO neural network decision based on state [stock=27.5%, expiry=58d, volatility=43.0%]. Stock critically low. Ordering urgently with 2x safety stock buffer."
+      },
+      {
+        "decision_id": "RLD-D004-202603061234",
+        "drug_id": "D004",
+        "decision_timestamp": "2026-03-06T12:34:06.696601",
+        "state_vector": [
+          0.225,
+          0.016,
+          0.403,
+          0.214,
+          0.5
+        ],
+        "action": "DO_NOT_ORDER",
+        "order_qty": 0,
+        "reward": -82.53,
+        "rationale": "PPO neural network decision based on state [stock=22.5%, expiry=6d, volatility=40.3%]. Ordering would increase wastage risk. Hold current position."
+      },
+      {
+        "decision_id": "RLD-D001-202603061234",
+        "drug_id": "D001",
+        "decision_timestamp": "2026-03-06T12:34:06.696601",
+        "state_vector": [
+          0.64,
+          0.027,
+          0.183,
+          0.357,
+          0.5
+        ],
+        "action": "DO_NOT_ORDER",
+        "order_qty": 0,
+        "reward": -45.75,
+        "rationale": "PPO neural network decision based on state [stock=64.0%, expiry=10d, volatility=18.3%]. Ordering would increase wastage risk. Hold current position."
+      },
+      {
+        "decision_id": "RLD-D001-202603061303",
+        "drug_id": "D001",
+        "decision_timestamp": "2026-03-06T13:03:36.147844",
+        "state_vector": [
+          0.64,
+          0.027,
+          0.183,
+          0.357,
+          0.5
+        ],
+        "action": "DO_NOT_ORDER",
+        "order_qty": 0,
+        "reward": -45.75,
+        "rationale": "PPO neural network decision based on state [stock=64.0%, expiry=10d, volatility=18.3%]. Ordering would increase wastage risk. Hold current position."
+      },
+      {
+        "decision_id": "RLD-D004-202603061303",
+        "drug_id": "D004",
+        "decision_timestamp": "2026-03-06T13:03:36.147844",
+        "state_vector": [
+          0.225,
+          0.016,
+          0.403,
+          0.214,
+          0.5
+        ],
+        "action": "DO_NOT_ORDER",
+        "order_qty": 0,
+        "reward": -82.53,
+        "rationale": "PPO neural network decision based on state [stock=22.5%, expiry=6d, volatility=40.3%]. Ordering would increase wastage risk. Hold current position."
+      },
+      {
+        "decision_id": "RLD-D002-202603061303",
+        "drug_id": "D002",
+        "decision_timestamp": "2026-03-06T13:03:36.147844",
+        "state_vector": [
+          0.275,
+          0.159,
+          0.43,
+          0.5,
+          0.5
+        ],
+        "action": "URGENT_ORDER",
+        "order_qty": 33,
+        "reward": -1536.0,
+        "rationale": "PPO neural network decision based on state [stock=27.5%, expiry=58d, volatility=43.0%]. Stock critically low. Ordering urgently with 2x safety stock buffer."
+      }
+    ]
+  }
+}

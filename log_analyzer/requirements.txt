@@ -1,0 +1,22 @@
+# Deep Agent Log Analyzer - Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core Deep Agents framework
+deepagents>=0.1.0
+
+# LLM providers
+# --- Ollama (local, no API key required) ---
+langchain-ollama>=0.2.0          # for ollama:llama3.2, ollama:mistral, ollama:qwen2.5 etc.
+
+# --- Cloud providers (uncomment whichever you use) ---
+# langchain-anthropic>=0.3.0     # for anthropic:claude-sonnet-4-5-20250929
+# langchain-openai>=0.3.0        # for openai:gpt-4o
+# langchain-google-genai>=2.0.0  # for google_genai:gemini-2.0-flash
+
+# LangChain + LangGraph (pulled in by deepagents, listed explicitly for clarity)
+langchain>=0.3.0
+langgraph>=0.3.0
+
+# Utility
+python-dotenv>=1.0.0           # For loading ANTHROPIC_API_KEY from .env
+boto3>=1.34.0                  # For AWSLambdaLogBackend (stub, for when you have AWS access)

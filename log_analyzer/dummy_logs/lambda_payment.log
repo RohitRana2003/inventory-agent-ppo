@@ -1,0 +1,1153 @@
+START RequestId: 7105ea8f-8552-4b0e-9151-493f762087fa Version: $LATEST
+2026-03-03T01:21:40.697Z	7105ea8f-8552-4b0e-9151-493f762087fa	INFO	Transaction db1f1c79 committed successfully
+2026-03-03T01:21:40.873Z	7105ea8f-8552-4b0e-9151-493f762087fa	INFO	Cache hit for key: user:9684
+2026-03-03T01:21:41.162Z	7105ea8f-8552-4b0e-9151-493f762087fa	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:21:41.450Z	7105ea8f-8552-4b0e-9151-493f762087fa	DEBUG	Environment variables loaded: 24 keys
+END RequestId: 7105ea8f-8552-4b0e-9151-493f762087fa
+REPORT RequestId: 7105ea8f-8552-4b0e-9151-493f762087fa	Duration: 1387.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 478 MB
+
+START RequestId: effc1441-626e-43f8-a373-92c8fe931497 Version: $LATEST
+2026-03-03T01:21:42.849Z	effc1441-626e-43f8-a373-92c8fe931497	INFO	Auth token validated for user:9264
+2026-03-03T01:21:42.952Z	effc1441-626e-43f8-a373-92c8fe931497	INFO	Successfully processed order aca35a6a
+2026-03-03T01:21:43.090Z	effc1441-626e-43f8-a373-92c8fe931497	INFO	Cache hit for key: user:6358
+END RequestId: effc1441-626e-43f8-a373-92c8fe931497
+REPORT RequestId: effc1441-626e-43f8-a373-92c8fe931497	Duration: 829.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 119 MB
+
+START RequestId: ac9bea10-fa08-4f9c-8bd6-e720b6be59af Version: $LATEST
+2026-03-03T01:21:44.807Z	ac9bea10-fa08-4f9c-8bd6-e720b6be59af	INFO	Downstream API responded in 266ms
+2026-03-03T01:21:45.049Z	ac9bea10-fa08-4f9c-8bd6-e720b6be59af	DEBUG	Payload size: 673 bytes
+2026-03-03T01:21:45.295Z	ac9bea10-fa08-4f9c-8bd6-e720b6be59af	INFO	Transaction 14773a88 committed successfully
+2026-03-03T01:21:45.354Z	ac9bea10-fa08-4f9c-8bd6-e720b6be59af	INFO	Request validated successfully
+2026-03-03T01:21:45.432Z	ac9bea10-fa08-4f9c-8bd6-e720b6be59af	DEBUG	DB pool: 10 active / 25 max connections
+END RequestId: ac9bea10-fa08-4f9c-8bd6-e720b6be59af
+REPORT RequestId: ac9bea10-fa08-4f9c-8bd6-e720b6be59af	Duration: 1022.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 319 MB
+
+START RequestId: 2458bf1f-6986-489b-842a-ed39172ad0e3 Version: $LATEST
+2026-03-03T01:21:46.142Z	2458bf1f-6986-489b-842a-ed39172ad0e3	DEBUG	Cache status: size=417 items, hit_rate=82.2%
+2026-03-03T01:21:46.340Z	2458bf1f-6986-489b-842a-ed39172ad0e3	DEBUG	Environment variables loaded: 22 keys
+2026-03-03T01:21:46.570Z	2458bf1f-6986-489b-842a-ed39172ad0e3	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:21:46.860Z	2458bf1f-6986-489b-842a-ed39172ad0e3	INFO	Handler invoked. Event source: SQS
+END RequestId: 2458bf1f-6986-489b-842a-ed39172ad0e3
+REPORT RequestId: 2458bf1f-6986-489b-842a-ed39172ad0e3	Duration: 1558.00 ms	Billed Duration: 1600 ms	Memory Size: 512 MB	Max Memory Used: 110 MB
+
+START RequestId: e325e676-37c7-4307-a45d-9c4434cf6557 Version: $LATEST
+2026-03-03T01:21:47.082Z	e325e676-37c7-4307-a45d-9c4434cf6557	INFO	Notification queued for delivery
+2026-03-03T01:21:47.193Z	e325e676-37c7-4307-a45d-9c4434cf6557	INFO	Auth token validated for user:2189
+2026-03-03T01:21:47.295Z	e325e676-37c7-4307-a45d-9c4434cf6557	INFO	Downstream API responded in 40ms
+2026-03-03T01:21:47.491Z	e325e676-37c7-4307-a45d-9c4434cf6557	INFO	Sending response: HTTP 200 OK
+END RequestId: e325e676-37c7-4307-a45d-9c4434cf6557
+REPORT RequestId: e325e676-37c7-4307-a45d-9c4434cf6557	Duration: 870.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 266 MB
+
+START RequestId: a0fe7e47-ec6c-4873-94a5-fefea3ddb9fa Version: $LATEST
+2026-03-03T01:21:49.279Z	a0fe7e47-ec6c-4873-94a5-fefea3ddb9fa	INFO	Transaction add50a5b committed successfully
+2026-03-03T01:21:49.323Z	a0fe7e47-ec6c-4873-94a5-fefea3ddb9fa	INFO	Request validated successfully
+2026-03-03T01:21:49.346Z	a0fe7e47-ec6c-4873-94a5-fefea3ddb9fa	INFO	Cache hit for key: user:9556
+END RequestId: a0fe7e47-ec6c-4873-94a5-fefea3ddb9fa
+REPORT RequestId: a0fe7e47-ec6c-4873-94a5-fefea3ddb9fa	Duration: 692.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 320 MB
+
+START RequestId: 5e64fba5-fe11-4d91-b6fe-c3d52d2af537 Version: $LATEST
+2026-03-03T01:21:50.467Z	5e64fba5-fe11-4d91-b6fe-c3d52d2af537	INFO	Request validated successfully
+2026-03-03T01:21:50.736Z	5e64fba5-fe11-4d91-b6fe-c3d52d2af537	INFO	Auth token validated for user:4838
+2026-03-03T01:21:50.941Z	5e64fba5-fe11-4d91-b6fe-c3d52d2af537	INFO	Request validated successfully
+2026-03-03T01:21:51.221Z	5e64fba5-fe11-4d91-b6fe-c3d52d2af537	DEBUG	Environment variables loaded: 15 keys
+END RequestId: 5e64fba5-fe11-4d91-b6fe-c3d52d2af537
+REPORT RequestId: 5e64fba5-fe11-4d91-b6fe-c3d52d2af537	Duration: 1335.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 413 MB
+
+START RequestId: 3e4c3e80-4f67-4b08-99ce-06e77b0132f2 Version: $LATEST
+2026-03-03T01:21:51.159Z	3e4c3e80-4f67-4b08-99ce-06e77b0132f2	INFO	Handler invoked. Event source: SNS
+2026-03-03T01:21:51.209Z	3e4c3e80-4f67-4b08-99ce-06e77b0132f2	INFO	Downstream API responded in 157ms
+2026-03-03T01:21:51.309Z	3e4c3e80-4f67-4b08-99ce-06e77b0132f2	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:21:51.545Z	3e4c3e80-4f67-4b08-99ce-06e77b0132f2	INFO	Request validated successfully
+2026-03-03T01:21:51.741Z	3e4c3e80-4f67-4b08-99ce-06e77b0132f2	INFO	Processing 378 records from S3 batch
+END RequestId: 3e4c3e80-4f67-4b08-99ce-06e77b0132f2
+REPORT RequestId: 3e4c3e80-4f67-4b08-99ce-06e77b0132f2	Duration: 846.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 279 MB
+
+START RequestId: dec43b00-92a1-4f6f-a587-20a644a89430 Version: $LATEST
+2026-03-03T01:21:51.728Z	dec43b00-92a1-4f6f-a587-20a644a89430	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:21:51.957Z	dec43b00-92a1-4f6f-a587-20a644a89430	DEBUG	Cache status: size=205 items, hit_rate=64.6%
+2026-03-03T01:21:52.210Z	dec43b00-92a1-4f6f-a587-20a644a89430	INFO	Request validated successfully
+2026-03-03T01:21:52.376Z	dec43b00-92a1-4f6f-a587-20a644a89430	INFO	Writing 147 records to DynamoDB
+END RequestId: dec43b00-92a1-4f6f-a587-20a644a89430
+REPORT RequestId: dec43b00-92a1-4f6f-a587-20a644a89430	Duration: 1180.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 220 MB
+
+START RequestId: b01203e9-db22-45fd-9048-cb2c91ab66e9 Version: $LATEST
+2026-03-03T01:21:53.712Z	b01203e9-db22-45fd-9048-cb2c91ab66e9	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:21:53.731Z	b01203e9-db22-45fd-9048-cb2c91ab66e9	INFO	Writing 34 records to DynamoDB
+2026-03-03T01:21:53.872Z	b01203e9-db22-45fd-9048-cb2c91ab66e9	INFO	Notification queued for delivery
+2026-03-03T01:21:54.143Z	b01203e9-db22-45fd-9048-cb2c91ab66e9	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:21:54.275Z	b01203e9-db22-45fd-9048-cb2c91ab66e9	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+END RequestId: b01203e9-db22-45fd-9048-cb2c91ab66e9
+REPORT RequestId: b01203e9-db22-45fd-9048-cb2c91ab66e9	Duration: 878.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 102 MB
+
+START RequestId: a53241f3-fa2b-457d-af7d-69c69c24931c Version: $LATEST
+2026-03-03T01:21:55.826Z	a53241f3-fa2b-457d-af7d-69c69c24931c	DEBUG	Payload size: 489 bytes
+2026-03-03T01:21:55.958Z	a53241f3-fa2b-457d-af7d-69c69c24931c	DEBUG	DB pool: 14 active / 25 max connections
+2026-03-03T01:21:56.228Z	a53241f3-fa2b-457d-af7d-69c69c24931c	INFO	Downstream API responded in 387ms
+2026-03-03T01:21:56.428Z	a53241f3-fa2b-457d-af7d-69c69c24931c	DEBUG	Cache status: size=642 items, hit_rate=65.1%
+2026-03-03T01:21:56.439Z	a53241f3-fa2b-457d-af7d-69c69c24931c	DEBUG	Cache status: size=286 items, hit_rate=90.4%
+END RequestId: a53241f3-fa2b-457d-af7d-69c69c24931c
+REPORT RequestId: a53241f3-fa2b-457d-af7d-69c69c24931c	Duration: 794.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 439 MB
+
+START RequestId: 1aeb5461-e01d-4c9e-876b-242f1ca9b941 Version: $LATEST
+2026-03-03T01:21:57.106Z	1aeb5461-e01d-4c9e-876b-242f1ca9b941	INFO	Downstream API responded in 148ms
+2026-03-03T01:21:57.369Z	1aeb5461-e01d-4c9e-876b-242f1ca9b941	INFO	Cache hit for key: user:4009
+2026-03-03T01:21:57.665Z	1aeb5461-e01d-4c9e-876b-242f1ca9b941	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:21:57.719Z	1aeb5461-e01d-4c9e-876b-242f1ca9b941	INFO	Transaction 41d95960 committed successfully
+2026-03-03T01:21:57.798Z	1aeb5461-e01d-4c9e-876b-242f1ca9b941	INFO	DB connection established in 397ms
+END RequestId: 1aeb5461-e01d-4c9e-876b-242f1ca9b941
+REPORT RequestId: 1aeb5461-e01d-4c9e-876b-242f1ca9b941	Duration: 1124.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 219 MB
+
+START RequestId: 6612497d-d743-46f8-8e38-a79933d3bb92 Version: $LATEST
+2026-03-03T01:22:00.108Z	6612497d-d743-46f8-8e38-a79933d3bb92	DEBUG	Cache status: size=628 items, hit_rate=64.7%
+2026-03-03T01:22:00.163Z	6612497d-d743-46f8-8e38-a79933d3bb92	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:00.176Z	6612497d-d743-46f8-8e38-a79933d3bb92	INFO	Notification queued for delivery
+END RequestId: 6612497d-d743-46f8-8e38-a79933d3bb92
+REPORT RequestId: 6612497d-d743-46f8-8e38-a79933d3bb92	Duration: 889.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 107 MB
+
+START RequestId: 7b9190fb-d5b5-41bc-8358-7de2d380f5ff Version: $LATEST
+2026-03-03T01:22:02.855Z	7b9190fb-d5b5-41bc-8358-7de2d380f5ff	INFO	DB connection established in 449ms
+2026-03-03T01:22:02.934Z	7b9190fb-d5b5-41bc-8358-7de2d380f5ff	INFO	Transaction 4d7d62f9 committed successfully
+2026-03-03T01:22:03.209Z	7b9190fb-d5b5-41bc-8358-7de2d380f5ff	DEBUG	Payload size: 684 bytes
+2026-03-03T01:22:03.481Z	7b9190fb-d5b5-41bc-8358-7de2d380f5ff	INFO	Notification queued for delivery
+END RequestId: 7b9190fb-d5b5-41bc-8358-7de2d380f5ff
+REPORT RequestId: 7b9190fb-d5b5-41bc-8358-7de2d380f5ff	Duration: 1296.00 ms	Billed Duration: 1300 ms	Memory Size: 512 MB	Max Memory Used: 111 MB
+
+START RequestId: 61864c39-10d8-4645-b618-48be18d57222 Version: $LATEST
+2026-03-03T01:22:05.333Z	61864c39-10d8-4645-b618-48be18d57222	DEBUG	Cache status: size=428 items, hit_rate=73.7%
+2026-03-03T01:22:05.482Z	61864c39-10d8-4645-b618-48be18d57222	INFO	Successfully processed order 81a9a37f
+2026-03-03T01:22:05.491Z	61864c39-10d8-4645-b618-48be18d57222	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:22:05.638Z	61864c39-10d8-4645-b618-48be18d57222	DEBUG	Environment variables loaded: 22 keys
+2026-03-03T01:22:05.879Z	61864c39-10d8-4645-b618-48be18d57222	DEBUG	DB pool: 15 active / 25 max connections
+END RequestId: 61864c39-10d8-4645-b618-48be18d57222
+REPORT RequestId: 61864c39-10d8-4645-b618-48be18d57222	Duration: 1072.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 136 MB
+
+START RequestId: 9bd75a18-74c0-4dfb-9f2e-da8ab88979b2 Version: $LATEST
+2026-03-03T01:22:06.025Z	9bd75a18-74c0-4dfb-9f2e-da8ab88979b2	DEBUG	DB pool: 15 active / 25 max connections
+2026-03-03T01:22:06.182Z	9bd75a18-74c0-4dfb-9f2e-da8ab88979b2	DEBUG	DB pool: 8 active / 25 max connections
+2026-03-03T01:22:06.441Z	9bd75a18-74c0-4dfb-9f2e-da8ab88979b2	INFO	DB connection established in 276ms
+2026-03-03T01:22:06.705Z	9bd75a18-74c0-4dfb-9f2e-da8ab88979b2	INFO	Request validated successfully
+2026-03-03T01:22:06.882Z	9bd75a18-74c0-4dfb-9f2e-da8ab88979b2	DEBUG	Environment variables loaded: 11 keys
+END RequestId: 9bd75a18-74c0-4dfb-9f2e-da8ab88979b2
+REPORT RequestId: 9bd75a18-74c0-4dfb-9f2e-da8ab88979b2	Duration: 1237.00 ms	Billed Duration: 1300 ms	Memory Size: 512 MB	Max Memory Used: 429 MB
+
+START RequestId: 050b4488-0b24-4d0c-ae44-b2a3a10d62ee Version: $LATEST
+2026-03-03T01:22:08.179Z	050b4488-0b24-4d0c-ae44-b2a3a10d62ee	DEBUG	Cache status: size=476 items, hit_rate=62.6%
+2026-03-03T01:22:08.313Z	050b4488-0b24-4d0c-ae44-b2a3a10d62ee	INFO	Processing 380 records from S3 batch
+2026-03-03T01:22:08.385Z	050b4488-0b24-4d0c-ae44-b2a3a10d62ee	INFO	Writing 275 records to DynamoDB
+END RequestId: 050b4488-0b24-4d0c-ae44-b2a3a10d62ee
+REPORT RequestId: 050b4488-0b24-4d0c-ae44-b2a3a10d62ee	Duration: 919.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 192 MB
+
+START RequestId: b57da7d9-586e-4d3e-99a5-321b027e37c0 Version: $LATEST
+2026-03-03T01:22:09.833Z	b57da7d9-586e-4d3e-99a5-321b027e37c0	INFO	Request validated successfully
+2026-03-03T01:22:10.050Z	b57da7d9-586e-4d3e-99a5-321b027e37c0	DEBUG	Payload size: 241 bytes
+2026-03-03T01:22:10.203Z	b57da7d9-586e-4d3e-99a5-321b027e37c0	DEBUG	DB pool: 6 active / 25 max connections
+END RequestId: b57da7d9-586e-4d3e-99a5-321b027e37c0
+REPORT RequestId: b57da7d9-586e-4d3e-99a5-321b027e37c0	Duration: 760.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 437 MB
+
+START RequestId: f4cd7cdd-00a3-47b3-9567-bf175239b6a5 Version: $LATEST
+2026-03-03T01:22:12.332Z	f4cd7cdd-00a3-47b3-9567-bf175239b6a5	INFO	Cache hit for key: user:1673
+2026-03-03T01:22:12.491Z	f4cd7cdd-00a3-47b3-9567-bf175239b6a5	INFO	Writing 45 records to DynamoDB
+2026-03-03T01:22:12.767Z	f4cd7cdd-00a3-47b3-9567-bf175239b6a5	DEBUG	Environment variables loaded: 9 keys
+END RequestId: f4cd7cdd-00a3-47b3-9567-bf175239b6a5
+REPORT RequestId: f4cd7cdd-00a3-47b3-9567-bf175239b6a5	Duration: 973.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 212 MB
+
+START RequestId: 21973e1e-93b4-4f06-9620-633d00550fa6 Version: $LATEST
+2026-03-03T01:22:13.746Z	21973e1e-93b4-4f06-9620-633d00550fa6	INFO	Transaction a9ee9df6 committed successfully
+2026-03-03T01:22:13.890Z	21973e1e-93b4-4f06-9620-633d00550fa6	DEBUG	Payload size: 535 bytes
+2026-03-03T01:22:13.943Z	21973e1e-93b4-4f06-9620-633d00550fa6	INFO	Sending response: HTTP 200 OK
+END RequestId: 21973e1e-93b4-4f06-9620-633d00550fa6
+REPORT RequestId: 21973e1e-93b4-4f06-9620-633d00550fa6	Duration: 927.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 267 MB
+
+START RequestId: 439c9e49-6341-40a8-b266-72c03773af1e Version: $LATEST
+2026-03-03T01:22:16.237Z	439c9e49-6341-40a8-b266-72c03773af1e	INFO	Auth token validated for user:6669
+2026-03-03T01:22:16.349Z	439c9e49-6341-40a8-b266-72c03773af1e	INFO	Writing 202 records to DynamoDB
+2026-03-03T01:22:16.351Z	439c9e49-6341-40a8-b266-72c03773af1e	INFO	Notification queued for delivery
+2026-03-03T01:22:16.589Z	439c9e49-6341-40a8-b266-72c03773af1e	DEBUG	Environment variables loaded: 7 keys
+END RequestId: 439c9e49-6341-40a8-b266-72c03773af1e
+REPORT RequestId: 439c9e49-6341-40a8-b266-72c03773af1e	Duration: 800.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 392 MB
+
+START RequestId: 3f209d0f-e933-49f0-adce-812cda490a98 Version: $LATEST
+2026-03-03T01:22:18.717Z	3f209d0f-e933-49f0-adce-812cda490a98	INFO	Successfully processed order 0a8eb35c
+2026-03-03T01:22:18.728Z	3f209d0f-e933-49f0-adce-812cda490a98	DEBUG	Cache status: size=347 items, hit_rate=80.3%
+2026-03-03T01:22:18.778Z	3f209d0f-e933-49f0-adce-812cda490a98	INFO	Request validated successfully
+2026-03-03T01:22:18.954Z	3f209d0f-e933-49f0-adce-812cda490a98	DEBUG	Cache status: size=406 items, hit_rate=70.8%
+2026-03-03T01:22:19.111Z	3f209d0f-e933-49f0-adce-812cda490a98	INFO	Auth token validated for user:4178
+END RequestId: 3f209d0f-e933-49f0-adce-812cda490a98
+REPORT RequestId: 3f209d0f-e933-49f0-adce-812cda490a98	Duration: 1085.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 391 MB
+
+START RequestId: efe2cd45-b12a-43f6-8ca2-d1cdf5413d38 Version: $LATEST
+2026-03-03T01:22:19.258Z	efe2cd45-b12a-43f6-8ca2-d1cdf5413d38	INFO	Writing 383 records to DynamoDB
+2026-03-03T01:22:19.416Z	efe2cd45-b12a-43f6-8ca2-d1cdf5413d38	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: efe2cd45-b12a-43f6-8ca2-d1cdf5413d38
+REPORT RequestId: efe2cd45-b12a-43f6-8ca2-d1cdf5413d38	Duration: 681.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 453 MB
+
+START RequestId: ea797006-161c-4082-aab5-b69a102297f5 Version: $LATEST
+2026-03-03T01:22:20.029Z	ea797006-161c-4082-aab5-b69a102297f5	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:20.212Z	ea797006-161c-4082-aab5-b69a102297f5	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:20.318Z	ea797006-161c-4082-aab5-b69a102297f5	INFO	Notification queued for delivery
+2026-03-03T01:22:20.512Z	ea797006-161c-4082-aab5-b69a102297f5	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:20.612Z	ea797006-161c-4082-aab5-b69a102297f5	DEBUG	Cache status: size=173 items, hit_rate=94.6%
+END RequestId: ea797006-161c-4082-aab5-b69a102297f5
+REPORT RequestId: ea797006-161c-4082-aab5-b69a102297f5	Duration: 965.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 324 MB
+
+START RequestId: 4a1c6edb-049e-4c5d-a059-ab299725a38b Version: $LATEST
+2026-03-03T01:22:21.438Z	4a1c6edb-049e-4c5d-a059-ab299725a38b	DEBUG	Payload size: 714 bytes
+2026-03-03T01:22:21.693Z	4a1c6edb-049e-4c5d-a059-ab299725a38b	INFO	Successfully processed order 40af33b5
+2026-03-03T01:22:21.821Z	4a1c6edb-049e-4c5d-a059-ab299725a38b	INFO	Notification queued for delivery
+END RequestId: 4a1c6edb-049e-4c5d-a059-ab299725a38b
+REPORT RequestId: 4a1c6edb-049e-4c5d-a059-ab299725a38b	Duration: 1050.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 420 MB
+
+START RequestId: 83439f09-8e3b-451b-9077-b223a06a8611 Version: $LATEST
+2026-03-03T01:22:23.405Z	83439f09-8e3b-451b-9077-b223a06a8611	INFO	Cache hit for key: user:3358
+2026-03-03T01:22:23.529Z	83439f09-8e3b-451b-9077-b223a06a8611	DEBUG	Cache status: size=217 items, hit_rate=63.0%
+2026-03-03T01:22:23.607Z	83439f09-8e3b-451b-9077-b223a06a8611	INFO	Processing 2 records from S3 batch
+2026-03-03T01:22:23.661Z	83439f09-8e3b-451b-9077-b223a06a8611	INFO	Cache hit for key: user:8788
+2026-03-03T01:22:23.665Z	83439f09-8e3b-451b-9077-b223a06a8611	INFO	Request validated successfully
+END RequestId: 83439f09-8e3b-451b-9077-b223a06a8611
+REPORT RequestId: 83439f09-8e3b-451b-9077-b223a06a8611	Duration: 829.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 427 MB
+
+START RequestId: 0d4ffea9-04c6-4a36-bfda-691b4c6c8628 Version: $LATEST
+2026-03-03T01:22:24.706Z	0d4ffea9-04c6-4a36-bfda-691b4c6c8628	INFO	Transaction f5a4838c committed successfully
+2026-03-03T01:22:24.720Z	0d4ffea9-04c6-4a36-bfda-691b4c6c8628	INFO	Processing 125 records from S3 batch
+2026-03-03T01:22:24.999Z	0d4ffea9-04c6-4a36-bfda-691b4c6c8628	DEBUG	Cache status: size=551 items, hit_rate=67.0%
+2026-03-03T01:22:25.030Z	0d4ffea9-04c6-4a36-bfda-691b4c6c8628	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:25.128Z	0d4ffea9-04c6-4a36-bfda-691b4c6c8628	INFO	Handler invoked. Event source: EventBridge
+END RequestId: 0d4ffea9-04c6-4a36-bfda-691b4c6c8628
+REPORT RequestId: 0d4ffea9-04c6-4a36-bfda-691b4c6c8628	Duration: 1013.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 354 MB
+
+START RequestId: b47469f9-1ca8-47ae-9341-cdc7a03245e4 Version: $LATEST
+2026-03-03T01:22:26.881Z	b47469f9-1ca8-47ae-9341-cdc7a03245e4	INFO	Request validated successfully
+2026-03-03T01:22:27.131Z	b47469f9-1ca8-47ae-9341-cdc7a03245e4	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:22:27.180Z	b47469f9-1ca8-47ae-9341-cdc7a03245e4	DEBUG	Cache status: size=777 items, hit_rate=70.4%
+END RequestId: b47469f9-1ca8-47ae-9341-cdc7a03245e4
+REPORT RequestId: b47469f9-1ca8-47ae-9341-cdc7a03245e4	Duration: 1000.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 407 MB
+
+START RequestId: 81f05abe-6f1c-4e30-a390-24b71341cda6 Version: $LATEST
+2026-03-03T01:22:28.456Z	81f05abe-6f1c-4e30-a390-24b71341cda6	DEBUG	Payload size: 485 bytes
+2026-03-03T01:22:28.618Z	81f05abe-6f1c-4e30-a390-24b71341cda6	INFO	Writing 47 records to DynamoDB
+2026-03-03T01:22:28.909Z	81f05abe-6f1c-4e30-a390-24b71341cda6	INFO	Cache hit for key: user:8148
+2026-03-03T01:22:29.015Z	81f05abe-6f1c-4e30-a390-24b71341cda6	INFO	Auth token validated for user:8154
+END RequestId: 81f05abe-6f1c-4e30-a390-24b71341cda6
+REPORT RequestId: 81f05abe-6f1c-4e30-a390-24b71341cda6	Duration: 1164.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 319 MB
+
+START RequestId: 21b2d549-9748-47a2-8103-e725dd1522e1 Version: $LATEST
+2026-03-03T01:22:29.942Z	21b2d549-9748-47a2-8103-e725dd1522e1	INFO	Request validated successfully
+2026-03-03T01:22:30.107Z	21b2d549-9748-47a2-8103-e725dd1522e1	INFO	Processing 29 records from S3 batch
+2026-03-03T01:22:30.173Z	21b2d549-9748-47a2-8103-e725dd1522e1	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:30.431Z	21b2d549-9748-47a2-8103-e725dd1522e1	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:22:30.481Z	21b2d549-9748-47a2-8103-e725dd1522e1	INFO	Cache hit for key: user:6703
+END RequestId: 21b2d549-9748-47a2-8103-e725dd1522e1
+REPORT RequestId: 21b2d549-9748-47a2-8103-e725dd1522e1	Duration: 631.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 122 MB
+
+START RequestId: c8a36aa0-f7d7-4849-a4cd-b6906ec2aca1 Version: $LATEST
+2026-03-03T01:22:32.804Z	c8a36aa0-f7d7-4849-a4cd-b6906ec2aca1	INFO	Writing 254 records to DynamoDB
+2026-03-03T01:22:33.093Z	c8a36aa0-f7d7-4849-a4cd-b6906ec2aca1	DEBUG	Payload size: 286 bytes
+END RequestId: c8a36aa0-f7d7-4849-a4cd-b6906ec2aca1
+REPORT RequestId: c8a36aa0-f7d7-4849-a4cd-b6906ec2aca1	Duration: 1154.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 100 MB
+
+START RequestId: 86ed9237-32f1-422a-b221-b0c827941d89 Version: $LATEST
+2026-03-03T01:22:35.549Z	86ed9237-32f1-422a-b221-b0c827941d89	INFO	Handler invoked. Event source: SNS
+2026-03-03T01:22:35.575Z	86ed9237-32f1-422a-b221-b0c827941d89	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:22:35.604Z	86ed9237-32f1-422a-b221-b0c827941d89	INFO	Processing 150 records from S3 batch
+END RequestId: 86ed9237-32f1-422a-b221-b0c827941d89
+REPORT RequestId: 86ed9237-32f1-422a-b221-b0c827941d89	Duration: 353.00 ms	Billed Duration: 400 ms	Memory Size: 512 MB	Max Memory Used: 484 MB
+
+START RequestId: 8739fa53-c553-4c3d-b9a7-bb7fd50ef00c Version: $LATEST
+2026-03-03T01:22:38.013Z	8739fa53-c553-4c3d-b9a7-bb7fd50ef00c	INFO	DB connection established in 247ms
+2026-03-03T01:22:38.057Z	8739fa53-c553-4c3d-b9a7-bb7fd50ef00c	INFO	Downstream API responded in 212ms
+2026-03-03T01:22:38.077Z	8739fa53-c553-4c3d-b9a7-bb7fd50ef00c	INFO	Downstream API responded in 339ms
+2026-03-03T01:22:38.170Z	8739fa53-c553-4c3d-b9a7-bb7fd50ef00c	INFO	Processing 445 records from S3 batch
+2026-03-03T01:22:38.408Z	8739fa53-c553-4c3d-b9a7-bb7fd50ef00c	INFO	Request validated successfully
+END RequestId: 8739fa53-c553-4c3d-b9a7-bb7fd50ef00c
+REPORT RequestId: 8739fa53-c553-4c3d-b9a7-bb7fd50ef00c	Duration: 906.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 445 MB
+
+START RequestId: fb112352-4e5b-4915-b643-c9180e39c7eb Version: $LATEST
+2026-03-03T01:22:38.882Z	fb112352-4e5b-4915-b643-c9180e39c7eb	INFO	[COLD START] Lambda initialising - loading dependencies...
+2026-03-03T01:22:39.249Z	fb112352-4e5b-4915-b643-c9180e39c7eb	DEBUG	[COLD START] Init complete in 367ms - container ready
+2026-03-03T01:22:39.520Z	fb112352-4e5b-4915-b643-c9180e39c7eb	INFO	Notification queued for delivery
+2026-03-03T01:22:39.743Z	fb112352-4e5b-4915-b643-c9180e39c7eb	INFO	Writing 53 records to DynamoDB
+2026-03-03T01:22:39.760Z	fb112352-4e5b-4915-b643-c9180e39c7eb	INFO	Sending response: HTTP 200 OK
+END RequestId: fb112352-4e5b-4915-b643-c9180e39c7eb
+REPORT RequestId: fb112352-4e5b-4915-b643-c9180e39c7eb	Duration: 1389.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 147 MB	Init Duration: 1285.00 ms
+
+START RequestId: a01f8d3f-8e92-4483-a3a4-3982e5672dc2 Version: $LATEST
+2026-03-03T01:22:41.353Z	a01f8d3f-8e92-4483-a3a4-3982e5672dc2	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:41.424Z	a01f8d3f-8e92-4483-a3a4-3982e5672dc2	DEBUG	DB pool: 14 active / 25 max connections
+2026-03-03T01:22:41.437Z	a01f8d3f-8e92-4483-a3a4-3982e5672dc2	INFO	DB connection established in 275ms
+END RequestId: a01f8d3f-8e92-4483-a3a4-3982e5672dc2
+REPORT RequestId: a01f8d3f-8e92-4483-a3a4-3982e5672dc2	Duration: 628.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 422 MB
+
+START RequestId: e7271e71-ae41-4b0e-94ab-87c060a20b76 Version: $LATEST
+2026-03-03T01:22:42.895Z	e7271e71-ae41-4b0e-94ab-87c060a20b76	INFO	Writing 133 records to DynamoDB
+2026-03-03T01:22:43.010Z	e7271e71-ae41-4b0e-94ab-87c060a20b76	INFO	Handler invoked. Event source: EventBridge
+END RequestId: e7271e71-ae41-4b0e-94ab-87c060a20b76
+REPORT RequestId: e7271e71-ae41-4b0e-94ab-87c060a20b76	Duration: 783.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 351 MB
+
+START RequestId: f3c42e9a-175b-4214-bc52-cbfba1f2b4f5 Version: $LATEST
+2026-03-03T01:22:43.752Z	f3c42e9a-175b-4214-bc52-cbfba1f2b4f5	INFO	Transaction e09d4347 committed successfully
+2026-03-03T01:22:43.943Z	f3c42e9a-175b-4214-bc52-cbfba1f2b4f5	INFO	Notification queued for delivery
+2026-03-03T01:22:44.056Z	f3c42e9a-175b-4214-bc52-cbfba1f2b4f5	INFO	Sending response: HTTP 200 OK
+END RequestId: f3c42e9a-175b-4214-bc52-cbfba1f2b4f5
+REPORT RequestId: f3c42e9a-175b-4214-bc52-cbfba1f2b4f5	Duration: 915.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 60 MB
+
+START RequestId: 298e2990-b3dd-4bcb-808a-3fb8fb27a39c Version: $LATEST
+2026-03-03T01:22:45.601Z	298e2990-b3dd-4bcb-808a-3fb8fb27a39c	INFO	Transaction addf807d committed successfully
+2026-03-03T01:22:45.812Z	298e2990-b3dd-4bcb-808a-3fb8fb27a39c	INFO	DB connection established in 180ms
+2026-03-03T01:22:45.926Z	298e2990-b3dd-4bcb-808a-3fb8fb27a39c	INFO	Sending response: HTTP 200 OK
+END RequestId: 298e2990-b3dd-4bcb-808a-3fb8fb27a39c
+REPORT RequestId: 298e2990-b3dd-4bcb-808a-3fb8fb27a39c	Duration: 1004.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 254 MB
+
+START RequestId: 41d16b83-2698-4c06-86f1-220ae12d6603 Version: $LATEST
+2026-03-03T01:22:46.997Z	41d16b83-2698-4c06-86f1-220ae12d6603	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:22:47.204Z	41d16b83-2698-4c06-86f1-220ae12d6603	INFO	Processing 375 records from S3 batch
+2026-03-03T01:22:47.380Z	41d16b83-2698-4c06-86f1-220ae12d6603	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+END RequestId: 41d16b83-2698-4c06-86f1-220ae12d6603
+REPORT RequestId: 41d16b83-2698-4c06-86f1-220ae12d6603	Duration: 597.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 342 MB
+
+START RequestId: 205c6dba-e136-4945-aadf-1250a6cdc81e Version: $LATEST
+2026-03-03T01:22:48.735Z	205c6dba-e136-4945-aadf-1250a6cdc81e	INFO	Notification queued for delivery
+2026-03-03T01:22:48.988Z	205c6dba-e136-4945-aadf-1250a6cdc81e	INFO	Processing 83 records from S3 batch
+2026-03-03T01:22:49.159Z	205c6dba-e136-4945-aadf-1250a6cdc81e	INFO	Request validated successfully
+2026-03-03T01:22:49.415Z	205c6dba-e136-4945-aadf-1250a6cdc81e	INFO	Auth token validated for user:2035
+2026-03-03T01:22:49.534Z	205c6dba-e136-4945-aadf-1250a6cdc81e	INFO	DB connection established in 162ms
+END RequestId: 205c6dba-e136-4945-aadf-1250a6cdc81e
+REPORT RequestId: 205c6dba-e136-4945-aadf-1250a6cdc81e	Duration: 1155.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 256 MB
+
+START RequestId: c2a47625-105f-4588-9768-e5c2bb4224db Version: $LATEST
+2026-03-03T01:22:50.444Z	c2a47625-105f-4588-9768-e5c2bb4224db	INFO	Successfully processed order 8da8962f
+2026-03-03T01:22:50.520Z	c2a47625-105f-4588-9768-e5c2bb4224db	DEBUG	Environment variables loaded: 11 keys
+2026-03-03T01:22:50.734Z	c2a47625-105f-4588-9768-e5c2bb4224db	INFO	Auth token validated for user:6676
+2026-03-03T01:22:50.789Z	c2a47625-105f-4588-9768-e5c2bb4224db	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:22:50.960Z	c2a47625-105f-4588-9768-e5c2bb4224db	INFO	Notification queued for delivery
+END RequestId: c2a47625-105f-4588-9768-e5c2bb4224db
+REPORT RequestId: c2a47625-105f-4588-9768-e5c2bb4224db	Duration: 1082.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 230 MB
+
+START RequestId: a019915e-02f2-42db-a7fa-512d045f694d Version: $LATEST
+2026-03-03T01:22:52.892Z	a019915e-02f2-42db-a7fa-512d045f694d	INFO	Processing 453 records from S3 batch
+2026-03-03T01:22:53.103Z	a019915e-02f2-42db-a7fa-512d045f694d	DEBUG	DB pool: 18 active / 25 max connections
+2026-03-03T01:22:53.141Z	a019915e-02f2-42db-a7fa-512d045f694d	INFO	Transaction 3cbb8b60 committed successfully
+END RequestId: a019915e-02f2-42db-a7fa-512d045f694d
+REPORT RequestId: a019915e-02f2-42db-a7fa-512d045f694d	Duration: 929.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 269 MB
+
+START RequestId: 9caf2a96-fc20-4947-a532-0fc93d75e9c1 Version: $LATEST
+2026-03-03T01:22:53.719Z	9caf2a96-fc20-4947-a532-0fc93d75e9c1	INFO	Request validated successfully
+2026-03-03T01:22:53.915Z	9caf2a96-fc20-4947-a532-0fc93d75e9c1	INFO	Cache hit for key: user:8127
+2026-03-03T01:22:53.932Z	9caf2a96-fc20-4947-a532-0fc93d75e9c1	INFO	Notification queued for delivery
+END RequestId: 9caf2a96-fc20-4947-a532-0fc93d75e9c1
+REPORT RequestId: 9caf2a96-fc20-4947-a532-0fc93d75e9c1	Duration: 778.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 373 MB
+
+START RequestId: d305c9ee-fa9f-428e-a90d-8b7a4e281d07 Version: $LATEST
+2026-03-03T01:22:55.922Z	d305c9ee-fa9f-428e-a90d-8b7a4e281d07	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:22:56.173Z	d305c9ee-fa9f-428e-a90d-8b7a4e281d07	INFO	Processing 179 records from S3 batch
+2026-03-03T01:22:56.377Z	d305c9ee-fa9f-428e-a90d-8b7a4e281d07	INFO	Processing 196 records from S3 batch
+END RequestId: d305c9ee-fa9f-428e-a90d-8b7a4e281d07
+REPORT RequestId: d305c9ee-fa9f-428e-a90d-8b7a4e281d07	Duration: 737.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 481 MB
+
+START RequestId: 2d06a47d-77b7-499d-a12c-a3d63ba36a92 Version: $LATEST
+2026-03-03T01:22:57.507Z	2d06a47d-77b7-499d-a12c-a3d63ba36a92	INFO	Request validated successfully
+2026-03-03T01:22:57.550Z	2d06a47d-77b7-499d-a12c-a3d63ba36a92	INFO	Request validated successfully
+END RequestId: 2d06a47d-77b7-499d-a12c-a3d63ba36a92
+REPORT RequestId: 2d06a47d-77b7-499d-a12c-a3d63ba36a92	Duration: 366.00 ms	Billed Duration: 400 ms	Memory Size: 512 MB	Max Memory Used: 327 MB
+
+START RequestId: a05b1592-e4c2-41d7-954c-647ab54d9ab6 Version: $LATEST
+2026-03-03T01:22:59.576Z	a05b1592-e4c2-41d7-954c-647ab54d9ab6	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:22:59.772Z	a05b1592-e4c2-41d7-954c-647ab54d9ab6	INFO	Writing 450 records to DynamoDB
+2026-03-03T01:23:00.009Z	a05b1592-e4c2-41d7-954c-647ab54d9ab6	INFO	Downstream API responded in 374ms
+2026-03-03T01:23:00.173Z	a05b1592-e4c2-41d7-954c-647ab54d9ab6	INFO	DB connection established in 329ms
+END RequestId: a05b1592-e4c2-41d7-954c-647ab54d9ab6
+REPORT RequestId: a05b1592-e4c2-41d7-954c-647ab54d9ab6	Duration: 1135.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 339 MB
+
+START RequestId: ce5eced7-ccc2-4e7f-89af-084ae6ee9644 Version: $LATEST
+2026-03-03T01:23:01.160Z	ce5eced7-ccc2-4e7f-89af-084ae6ee9644	INFO	Request validated successfully
+2026-03-03T01:23:01.446Z	ce5eced7-ccc2-4e7f-89af-084ae6ee9644	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:23:01.614Z	ce5eced7-ccc2-4e7f-89af-084ae6ee9644	INFO	DB connection established in 339ms
+END RequestId: ce5eced7-ccc2-4e7f-89af-084ae6ee9644
+REPORT RequestId: ce5eced7-ccc2-4e7f-89af-084ae6ee9644	Duration: 1212.00 ms	Billed Duration: 1300 ms	Memory Size: 512 MB	Max Memory Used: 483 MB
+
+START RequestId: 44bef059-efdd-4eb3-be57-9e30f23b61e1 Version: $LATEST
+2026-03-03T01:23:02.682Z	44bef059-efdd-4eb3-be57-9e30f23b61e1	INFO	Writing 106 records to DynamoDB
+2026-03-03T01:23:02.817Z	44bef059-efdd-4eb3-be57-9e30f23b61e1	DEBUG	Payload size: 201 bytes
+2026-03-03T01:23:02.932Z	44bef059-efdd-4eb3-be57-9e30f23b61e1	INFO	Auth token validated for user:5756
+END RequestId: 44bef059-efdd-4eb3-be57-9e30f23b61e1
+REPORT RequestId: 44bef059-efdd-4eb3-be57-9e30f23b61e1	Duration: 689.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 322 MB
+
+START RequestId: 1b235c63-7729-4086-9207-8ae040bf1e25 Version: $LATEST
+2026-03-03T01:23:03.546Z	1b235c63-7729-4086-9207-8ae040bf1e25	DEBUG	Environment variables loaded: 30 keys
+2026-03-03T01:23:03.749Z	1b235c63-7729-4086-9207-8ae040bf1e25	INFO	Transaction 421ef721 committed successfully
+2026-03-03T01:23:04.029Z	1b235c63-7729-4086-9207-8ae040bf1e25	INFO	Handler invoked. Event source: SNS
+2026-03-03T01:23:04.059Z	1b235c63-7729-4086-9207-8ae040bf1e25	INFO	Cache hit for key: user:1665
+END RequestId: 1b235c63-7729-4086-9207-8ae040bf1e25
+REPORT RequestId: 1b235c63-7729-4086-9207-8ae040bf1e25	Duration: 995.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 72 MB
+
+START RequestId: 45b8f7c9-c9f9-456d-a982-4fe744db1d86 Version: $LATEST
+2026-03-03T01:23:04.975Z	45b8f7c9-c9f9-456d-a982-4fe744db1d86	INFO	Processing 442 records from S3 batch
+2026-03-03T01:23:05.075Z	45b8f7c9-c9f9-456d-a982-4fe744db1d86	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:23:05.194Z	45b8f7c9-c9f9-456d-a982-4fe744db1d86	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:05.230Z	45b8f7c9-c9f9-456d-a982-4fe744db1d86	DEBUG	DB pool: 9 active / 25 max connections
+2026-03-03T01:23:05.377Z	45b8f7c9-c9f9-456d-a982-4fe744db1d86	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: 45b8f7c9-c9f9-456d-a982-4fe744db1d86
+REPORT RequestId: 45b8f7c9-c9f9-456d-a982-4fe744db1d86	Duration: 1074.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 332 MB
+
+START RequestId: 0164ba25-adeb-4301-8ad8-084fa6e68f13 Version: $LATEST
+2026-03-03T01:23:06.792Z	0164ba25-adeb-4301-8ad8-084fa6e68f13	INFO	Auth token validated for user:8301
+2026-03-03T01:23:06.804Z	0164ba25-adeb-4301-8ad8-084fa6e68f13	DEBUG	Environment variables loaded: 24 keys
+2026-03-03T01:23:07.002Z	0164ba25-adeb-4301-8ad8-084fa6e68f13	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:23:07.076Z	0164ba25-adeb-4301-8ad8-084fa6e68f13	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:23:07.125Z	0164ba25-adeb-4301-8ad8-084fa6e68f13	INFO	Processing 432 records from S3 batch
+END RequestId: 0164ba25-adeb-4301-8ad8-084fa6e68f13
+REPORT RequestId: 0164ba25-adeb-4301-8ad8-084fa6e68f13	Duration: 938.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 343 MB
+
+START RequestId: 13c7873a-dab1-4c05-b6f3-278afc022de7 Version: $LATEST
+2026-03-03T01:23:08.977Z	13c7873a-dab1-4c05-b6f3-278afc022de7	INFO	Transaction dcc79884 committed successfully
+2026-03-03T01:23:09.041Z	13c7873a-dab1-4c05-b6f3-278afc022de7	INFO	Writing 189 records to DynamoDB
+END RequestId: 13c7873a-dab1-4c05-b6f3-278afc022de7
+REPORT RequestId: 13c7873a-dab1-4c05-b6f3-278afc022de7	Duration: 608.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 83 MB
+
+START RequestId: 09a5bb16-434d-4951-9df7-8e06a7ea2a22 Version: $LATEST
+2026-03-03T01:23:10.443Z	09a5bb16-434d-4951-9df7-8e06a7ea2a22	INFO	DB connection established in 12ms
+2026-03-03T01:23:10.636Z	09a5bb16-434d-4951-9df7-8e06a7ea2a22	INFO	Notification queued for delivery
+2026-03-03T01:23:10.703Z	09a5bb16-434d-4951-9df7-8e06a7ea2a22	INFO	Successfully processed order 0156e08b
+2026-03-03T01:23:10.916Z	09a5bb16-434d-4951-9df7-8e06a7ea2a22	DEBUG	Environment variables loaded: 13 keys
+END RequestId: 09a5bb16-434d-4951-9df7-8e06a7ea2a22
+REPORT RequestId: 09a5bb16-434d-4951-9df7-8e06a7ea2a22	Duration: 1103.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 108 MB
+
+START RequestId: 78f7b7de-4c21-45fb-b82b-e1b374afe71a Version: $LATEST
+2026-03-03T01:23:11.467Z	78f7b7de-4c21-45fb-b82b-e1b374afe71a	DEBUG	Cache status: size=515 items, hit_rate=92.4%
+2026-03-03T01:23:11.565Z	78f7b7de-4c21-45fb-b82b-e1b374afe71a	INFO	Processing 464 records from S3 batch
+END RequestId: 78f7b7de-4c21-45fb-b82b-e1b374afe71a
+REPORT RequestId: 78f7b7de-4c21-45fb-b82b-e1b374afe71a	Duration: 355.00 ms	Billed Duration: 400 ms	Memory Size: 512 MB	Max Memory Used: 340 MB
+
+START RequestId: 17205aa9-47ea-4654-a570-2633e7ab328a Version: $LATEST
+2026-03-03T01:23:14.498Z	17205aa9-47ea-4654-a570-2633e7ab328a	DEBUG	Payload size: 524 bytes
+2026-03-03T01:23:14.793Z	17205aa9-47ea-4654-a570-2633e7ab328a	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:14.951Z	17205aa9-47ea-4654-a570-2633e7ab328a	INFO	Writing 347 records to DynamoDB
+2026-03-03T01:23:15.145Z	17205aa9-47ea-4654-a570-2633e7ab328a	INFO	DB connection established in 42ms
+END RequestId: 17205aa9-47ea-4654-a570-2633e7ab328a
+REPORT RequestId: 17205aa9-47ea-4654-a570-2633e7ab328a	Duration: 1263.00 ms	Billed Duration: 1300 ms	Memory Size: 512 MB	Max Memory Used: 133 MB
+
+START RequestId: a5444fb3-5e0f-4c66-9dc1-03899ca93082 Version: $LATEST
+2026-03-03T01:23:16.323Z	a5444fb3-5e0f-4c66-9dc1-03899ca93082	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:16.379Z	a5444fb3-5e0f-4c66-9dc1-03899ca93082	INFO	Writing 31 records to DynamoDB
+2026-03-03T01:23:16.438Z	a5444fb3-5e0f-4c66-9dc1-03899ca93082	DEBUG	Payload size: 618 bytes
+END RequestId: a5444fb3-5e0f-4c66-9dc1-03899ca93082
+REPORT RequestId: a5444fb3-5e0f-4c66-9dc1-03899ca93082	Duration: 594.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 282 MB
+
+START RequestId: 34d32303-dbbe-4dd0-93f9-7dff453db14f Version: $LATEST
+2026-03-03T01:23:19.001Z	34d32303-dbbe-4dd0-93f9-7dff453db14f	INFO	[COLD START] Lambda initialising - loading dependencies...
+2026-03-03T01:23:19.476Z	34d32303-dbbe-4dd0-93f9-7dff453db14f	DEBUG	[COLD START] Init complete in 475ms - container ready
+2026-03-03T01:23:19.505Z	34d32303-dbbe-4dd0-93f9-7dff453db14f	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:19.786Z	34d32303-dbbe-4dd0-93f9-7dff453db14f	INFO	DB connection established in 295ms
+2026-03-03T01:23:20.017Z	34d32303-dbbe-4dd0-93f9-7dff453db14f	INFO	Notification queued for delivery
+END RequestId: 34d32303-dbbe-4dd0-93f9-7dff453db14f
+REPORT RequestId: 34d32303-dbbe-4dd0-93f9-7dff453db14f	Duration: 1485.00 ms	Billed Duration: 1500 ms	Memory Size: 512 MB	Max Memory Used: 188 MB	Init Duration: 1287.00 ms
+
+START RequestId: f6c29e7e-17fa-4325-bc30-c8fc9739c5aa Version: $LATEST
+2026-03-03T01:23:19.806Z	f6c29e7e-17fa-4325-bc30-c8fc9739c5aa	INFO	Auth token validated for user:7790
+2026-03-03T01:23:19.950Z	f6c29e7e-17fa-4325-bc30-c8fc9739c5aa	INFO	DB connection established in 188ms
+2026-03-03T01:23:19.991Z	f6c29e7e-17fa-4325-bc30-c8fc9739c5aa	INFO	Cache hit for key: user:9277
+2026-03-03T01:23:20.164Z	f6c29e7e-17fa-4325-bc30-c8fc9739c5aa	INFO	Request validated successfully
+END RequestId: f6c29e7e-17fa-4325-bc30-c8fc9739c5aa
+REPORT RequestId: f6c29e7e-17fa-4325-bc30-c8fc9739c5aa	Duration: 1113.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 486 MB
+
+START RequestId: 946c959a-b068-4e41-8490-41649cf46176 Version: $LATEST
+2026-03-03T01:23:20.915Z	946c959a-b068-4e41-8490-41649cf46176	INFO	Notification queued for delivery
+2026-03-03T01:23:20.997Z	946c959a-b068-4e41-8490-41649cf46176	DEBUG	Cache status: size=714 items, hit_rate=89.2%
+END RequestId: 946c959a-b068-4e41-8490-41649cf46176
+REPORT RequestId: 946c959a-b068-4e41-8490-41649cf46176	Duration: 716.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 435 MB
+
+START RequestId: e4a4a4d0-4560-4508-824b-0a3aef8bbb15 Version: $LATEST
+2026-03-03T01:23:23.578Z	e4a4a4d0-4560-4508-824b-0a3aef8bbb15	DEBUG	Cache status: size=615 items, hit_rate=87.4%
+2026-03-03T01:23:23.807Z	e4a4a4d0-4560-4508-824b-0a3aef8bbb15	DEBUG	Payload size: 250 bytes
+2026-03-03T01:23:23.878Z	e4a4a4d0-4560-4508-824b-0a3aef8bbb15	INFO	Downstream API responded in 246ms
+2026-03-03T01:23:24.099Z	e4a4a4d0-4560-4508-824b-0a3aef8bbb15	INFO	Sending response: HTTP 200 OK
+END RequestId: e4a4a4d0-4560-4508-824b-0a3aef8bbb15
+REPORT RequestId: e4a4a4d0-4560-4508-824b-0a3aef8bbb15	Duration: 987.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 466 MB
+
+START RequestId: f94c466d-0c76-4c97-9503-f2568d47e0be Version: $LATEST
+2026-03-03T01:23:25.437Z	f94c466d-0c76-4c97-9503-f2568d47e0be	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:25.497Z	f94c466d-0c76-4c97-9503-f2568d47e0be	DEBUG	Environment variables loaded: 6 keys
+END RequestId: f94c466d-0c76-4c97-9503-f2568d47e0be
+REPORT RequestId: f94c466d-0c76-4c97-9503-f2568d47e0be	Duration: 382.00 ms	Billed Duration: 400 ms	Memory Size: 512 MB	Max Memory Used: 233 MB
+
+START RequestId: fab41911-5d33-41c2-a93f-26487a0a57ae Version: $LATEST
+2026-03-03T01:23:26.842Z	fab41911-5d33-41c2-a93f-26487a0a57ae	INFO	Request validated successfully
+2026-03-03T01:23:27.060Z	fab41911-5d33-41c2-a93f-26487a0a57ae	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:23:27.154Z	fab41911-5d33-41c2-a93f-26487a0a57ae	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+END RequestId: fab41911-5d33-41c2-a93f-26487a0a57ae
+REPORT RequestId: fab41911-5d33-41c2-a93f-26487a0a57ae	Duration: 923.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 351 MB
+
+START RequestId: fd0594c1-1cc6-499c-9f91-b3ee33f6fe18 Version: $LATEST
+2026-03-03T01:23:29.766Z	fd0594c1-1cc6-499c-9f91-b3ee33f6fe18	INFO	Cache hit for key: user:6413
+2026-03-03T01:23:29.774Z	fd0594c1-1cc6-499c-9f91-b3ee33f6fe18	DEBUG	Payload size: 507 bytes
+2026-03-03T01:23:29.870Z	fd0594c1-1cc6-499c-9f91-b3ee33f6fe18	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+END RequestId: fd0594c1-1cc6-499c-9f91-b3ee33f6fe18
+REPORT RequestId: fd0594c1-1cc6-499c-9f91-b3ee33f6fe18	Duration: 746.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 105 MB
+
+START RequestId: eed55e62-cafe-452c-87fc-2f646d1ab83c Version: $LATEST
+2026-03-03T01:23:30.613Z	eed55e62-cafe-452c-87fc-2f646d1ab83c	INFO	Handler invoked. Event source: SQS
+2026-03-03T01:23:30.808Z	eed55e62-cafe-452c-87fc-2f646d1ab83c	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:30.854Z	eed55e62-cafe-452c-87fc-2f646d1ab83c	DEBUG	Payload size: 243 bytes
+END RequestId: eed55e62-cafe-452c-87fc-2f646d1ab83c
+REPORT RequestId: eed55e62-cafe-452c-87fc-2f646d1ab83c	Duration: 530.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 250 MB
+
+START RequestId: e4b1e7e3-892f-4d6b-b605-b1ea8f34d66f Version: $LATEST
+2026-03-03T01:23:31.422Z	e4b1e7e3-892f-4d6b-b605-b1ea8f34d66f	INFO	Cache hit for key: user:1972
+2026-03-03T01:23:31.650Z	e4b1e7e3-892f-4d6b-b605-b1ea8f34d66f	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:23:31.762Z	e4b1e7e3-892f-4d6b-b605-b1ea8f34d66f	INFO	Downstream API responded in 132ms
+2026-03-03T01:23:31.983Z	e4b1e7e3-892f-4d6b-b605-b1ea8f34d66f	DEBUG	DB pool: 10 active / 25 max connections
+END RequestId: e4b1e7e3-892f-4d6b-b605-b1ea8f34d66f
+REPORT RequestId: e4b1e7e3-892f-4d6b-b605-b1ea8f34d66f	Duration: 1007.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 355 MB
+
+START RequestId: fb652799-5fe3-4c45-8e3a-ef9a2f233e81 Version: $LATEST
+2026-03-03T01:23:32.522Z	fb652799-5fe3-4c45-8e3a-ef9a2f233e81	INFO	Writing 38 records to DynamoDB
+2026-03-03T01:23:32.691Z	fb652799-5fe3-4c45-8e3a-ef9a2f233e81	DEBUG	Payload size: 737 bytes
+2026-03-03T01:23:32.933Z	fb652799-5fe3-4c45-8e3a-ef9a2f233e81	INFO	Cache hit for key: user:7987
+END RequestId: fb652799-5fe3-4c45-8e3a-ef9a2f233e81
+REPORT RequestId: fb652799-5fe3-4c45-8e3a-ef9a2f233e81	Duration: 937.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 226 MB
+
+START RequestId: 5474521d-4cc4-40f7-86d7-12837f1d4a6f Version: $LATEST
+2026-03-03T01:23:35.223Z	5474521d-4cc4-40f7-86d7-12837f1d4a6f	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:23:35.388Z	5474521d-4cc4-40f7-86d7-12837f1d4a6f	DEBUG	Payload size: 715 bytes
+2026-03-03T01:23:35.584Z	5474521d-4cc4-40f7-86d7-12837f1d4a6f	INFO	Auth token validated for user:1539
+2026-03-03T01:23:35.815Z	5474521d-4cc4-40f7-86d7-12837f1d4a6f	DEBUG	Cache status: size=253 items, hit_rate=78.2%
+END RequestId: 5474521d-4cc4-40f7-86d7-12837f1d4a6f
+REPORT RequestId: 5474521d-4cc4-40f7-86d7-12837f1d4a6f	Duration: 1187.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 268 MB
+
+START RequestId: e25c9c23-6c7a-4994-b1d3-bd23f0331a2b Version: $LATEST
+2026-03-03T01:23:37.602Z	e25c9c23-6c7a-4994-b1d3-bd23f0331a2b	INFO	Processing 289 records from S3 batch
+2026-03-03T01:23:37.672Z	e25c9c23-6c7a-4994-b1d3-bd23f0331a2b	DEBUG	DB pool: 15 active / 25 max connections
+2026-03-03T01:23:37.899Z	e25c9c23-6c7a-4994-b1d3-bd23f0331a2b	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:38.173Z	e25c9c23-6c7a-4994-b1d3-bd23f0331a2b	INFO	Auth token validated for user:2034
+END RequestId: e25c9c23-6c7a-4994-b1d3-bd23f0331a2b
+REPORT RequestId: e25c9c23-6c7a-4994-b1d3-bd23f0331a2b	Duration: 1155.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 133 MB
+
+START RequestId: bb787d08-faed-4dd6-9586-b85707f5fed2 Version: $LATEST
+2026-03-03T01:23:39.203Z	bb787d08-faed-4dd6-9586-b85707f5fed2	DEBUG	DB pool: 9 active / 25 max connections
+2026-03-03T01:23:39.289Z	bb787d08-faed-4dd6-9586-b85707f5fed2	INFO	Downstream API responded in 166ms
+END RequestId: bb787d08-faed-4dd6-9586-b85707f5fed2
+REPORT RequestId: bb787d08-faed-4dd6-9586-b85707f5fed2	Duration: 229.00 ms	Billed Duration: 300 ms	Memory Size: 512 MB	Max Memory Used: 470 MB
+
+START RequestId: 115422be-0bde-44f4-a487-3a22d750b6ef Version: $LATEST
+2026-03-03T01:23:40.724Z	115422be-0bde-44f4-a487-3a22d750b6ef	INFO	DB connection established in 6ms
+2026-03-03T01:23:40.871Z	115422be-0bde-44f4-a487-3a22d750b6ef	INFO	Notification queued for delivery
+2026-03-03T01:23:40.933Z	115422be-0bde-44f4-a487-3a22d750b6ef	DEBUG	Environment variables loaded: 30 keys
+2026-03-03T01:23:40.998Z	115422be-0bde-44f4-a487-3a22d750b6ef	INFO	Handler invoked. Event source: APIGateway
+END RequestId: 115422be-0bde-44f4-a487-3a22d750b6ef
+REPORT RequestId: 115422be-0bde-44f4-a487-3a22d750b6ef	Duration: 630.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 236 MB
+
+START RequestId: 1b75b60f-c617-414c-bf9f-49a704ac788a Version: $LATEST
+2026-03-03T01:23:41.542Z	1b75b60f-c617-414c-bf9f-49a704ac788a	INFO	Handler invoked. Event source: SQS
+2026-03-03T01:23:41.604Z	1b75b60f-c617-414c-bf9f-49a704ac788a	INFO	Successfully processed order a521d8d5
+2026-03-03T01:23:41.844Z	1b75b60f-c617-414c-bf9f-49a704ac788a	INFO	Transaction 10ac1a9f committed successfully
+2026-03-03T01:23:42.117Z	1b75b60f-c617-414c-bf9f-49a704ac788a	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:23:42.194Z	1b75b60f-c617-414c-bf9f-49a704ac788a	INFO	Successfully processed order 829746d1
+END RequestId: 1b75b60f-c617-414c-bf9f-49a704ac788a
+REPORT RequestId: 1b75b60f-c617-414c-bf9f-49a704ac788a	Duration: 1173.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 456 MB
+
+START RequestId: 81770a2c-a969-4ed7-9f9f-babd6a0bd71d Version: $LATEST
+2026-03-03T01:23:42.492Z	81770a2c-a969-4ed7-9f9f-babd6a0bd71d	INFO	Auth token validated for user:3691
+2026-03-03T01:23:42.559Z	81770a2c-a969-4ed7-9f9f-babd6a0bd71d	INFO	DB connection established in 25ms
+END RequestId: 81770a2c-a969-4ed7-9f9f-babd6a0bd71d
+REPORT RequestId: 81770a2c-a969-4ed7-9f9f-babd6a0bd71d	Duration: 847.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 469 MB
+
+START RequestId: f2e44505-ee52-4ab5-9b4b-338fe256c0a1 Version: $LATEST
+2026-03-03T01:23:44.247Z	f2e44505-ee52-4ab5-9b4b-338fe256c0a1	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:23:44.517Z	f2e44505-ee52-4ab5-9b4b-338fe256c0a1	INFO	Notification queued for delivery
+2026-03-03T01:23:44.729Z	f2e44505-ee52-4ab5-9b4b-338fe256c0a1	INFO	Processing 499 records from S3 batch
+END RequestId: f2e44505-ee52-4ab5-9b4b-338fe256c0a1
+REPORT RequestId: f2e44505-ee52-4ab5-9b4b-338fe256c0a1	Duration: 786.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 311 MB
+
+START RequestId: efd0425f-cd7a-4588-a323-fd8294ec4559 Version: $LATEST
+2026-03-03T01:23:47.122Z	efd0425f-cd7a-4588-a323-fd8294ec4559	INFO	DB connection established in 434ms
+2026-03-03T01:23:47.272Z	efd0425f-cd7a-4588-a323-fd8294ec4559	INFO	Processing 135 records from S3 batch
+2026-03-03T01:23:47.299Z	efd0425f-cd7a-4588-a323-fd8294ec4559	INFO	Auth token validated for user:4272
+2026-03-03T01:23:47.499Z	efd0425f-cd7a-4588-a323-fd8294ec4559	INFO	Processing 479 records from S3 batch
+END RequestId: efd0425f-cd7a-4588-a323-fd8294ec4559
+REPORT RequestId: efd0425f-cd7a-4588-a323-fd8294ec4559	Duration: 1171.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 441 MB
+
+START RequestId: 327dac26-1b62-4d80-8038-487f20f5f211 Version: $LATEST
+2026-03-03T01:23:48.806Z	327dac26-1b62-4d80-8038-487f20f5f211	DEBUG	DB pool: 15 active / 25 max connections
+2026-03-03T01:23:49.100Z	327dac26-1b62-4d80-8038-487f20f5f211	INFO	Successfully processed order 0d03baa4
+2026-03-03T01:23:49.114Z	327dac26-1b62-4d80-8038-487f20f5f211	INFO	DB connection established in 284ms
+2026-03-03T01:23:49.292Z	327dac26-1b62-4d80-8038-487f20f5f211	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: 327dac26-1b62-4d80-8038-487f20f5f211
+REPORT RequestId: 327dac26-1b62-4d80-8038-487f20f5f211	Duration: 795.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 321 MB
+
+START RequestId: 8d038641-aa9e-4ea3-a6d6-1547660f17c1 Version: $LATEST
+2026-03-03T01:23:49.975Z	8d038641-aa9e-4ea3-a6d6-1547660f17c1	INFO	Request validated successfully
+2026-03-03T01:23:50.230Z	8d038641-aa9e-4ea3-a6d6-1547660f17c1	INFO	Request validated successfully
+END RequestId: 8d038641-aa9e-4ea3-a6d6-1547660f17c1
+REPORT RequestId: 8d038641-aa9e-4ea3-a6d6-1547660f17c1	Duration: 968.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 175 MB
+
+START RequestId: 2284d297-d6a6-45ee-afd3-618dc7a840ea Version: $LATEST
+2026-03-03T01:23:52.145Z	2284d297-d6a6-45ee-afd3-618dc7a840ea	INFO	Successfully processed order 921e578d
+2026-03-03T01:23:52.201Z	2284d297-d6a6-45ee-afd3-618dc7a840ea	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:23:52.326Z	2284d297-d6a6-45ee-afd3-618dc7a840ea	INFO	Transaction 64f0c422 committed successfully
+END RequestId: 2284d297-d6a6-45ee-afd3-618dc7a840ea
+REPORT RequestId: 2284d297-d6a6-45ee-afd3-618dc7a840ea	Duration: 856.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 353 MB
+
+START RequestId: 10962e19-9ad8-4bd2-a4f5-881ef7ad74b8 Version: $LATEST
+2026-03-03T01:23:54.844Z	10962e19-9ad8-4bd2-a4f5-881ef7ad74b8	INFO	DB connection established in 214ms
+2026-03-03T01:23:55.064Z	10962e19-9ad8-4bd2-a4f5-881ef7ad74b8	INFO	Transaction 5b14d9bc committed successfully
+END RequestId: 10962e19-9ad8-4bd2-a4f5-881ef7ad74b8
+REPORT RequestId: 10962e19-9ad8-4bd2-a4f5-881ef7ad74b8	Duration: 660.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 167 MB
+
+START RequestId: f2bf9c5d-ea2e-46be-b61e-3f1f8c613abb Version: $LATEST
+2026-03-03T01:23:56.373Z	f2bf9c5d-ea2e-46be-b61e-3f1f8c613abb	INFO	Auth token validated for user:8015
+2026-03-03T01:23:56.635Z	f2bf9c5d-ea2e-46be-b61e-3f1f8c613abb	INFO	Downstream API responded in 419ms
+END RequestId: f2bf9c5d-ea2e-46be-b61e-3f1f8c613abb
+REPORT RequestId: f2bf9c5d-ea2e-46be-b61e-3f1f8c613abb	Duration: 650.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 375 MB
+
+START RequestId: 3df5b1c0-dc18-4ef2-9201-d2211e1351df Version: $LATEST
+2026-03-03T01:23:58.919Z	3df5b1c0-dc18-4ef2-9201-d2211e1351df	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:23:58.987Z	3df5b1c0-dc18-4ef2-9201-d2211e1351df	DEBUG	DB pool: 15 active / 25 max connections
+2026-03-03T01:23:59.047Z	3df5b1c0-dc18-4ef2-9201-d2211e1351df	INFO	Downstream API responded in 249ms
+END RequestId: 3df5b1c0-dc18-4ef2-9201-d2211e1351df
+REPORT RequestId: 3df5b1c0-dc18-4ef2-9201-d2211e1351df	Duration: 468.00 ms	Billed Duration: 500 ms	Memory Size: 512 MB	Max Memory Used: 354 MB
+
+START RequestId: ee5f2041-3b33-45fe-9d63-0e8d4a1388f6 Version: $LATEST
+2026-03-03T01:23:59.949Z	ee5f2041-3b33-45fe-9d63-0e8d4a1388f6	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:23:59.998Z	ee5f2041-3b33-45fe-9d63-0e8d4a1388f6	INFO	Writing 261 records to DynamoDB
+2026-03-03T01:24:00.007Z	ee5f2041-3b33-45fe-9d63-0e8d4a1388f6	INFO	Writing 24 records to DynamoDB
+2026-03-03T01:24:00.080Z	ee5f2041-3b33-45fe-9d63-0e8d4a1388f6	INFO	Cache hit for key: user:9080
+END RequestId: ee5f2041-3b33-45fe-9d63-0e8d4a1388f6
+REPORT RequestId: ee5f2041-3b33-45fe-9d63-0e8d4a1388f6	Duration: 671.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 279 MB
+
+START RequestId: 1eea626f-fbbc-4b56-9ed0-a678fc90b560 Version: $LATEST
+2026-03-03T01:24:00.965Z	1eea626f-fbbc-4b56-9ed0-a678fc90b560	INFO	Notification queued for delivery
+2026-03-03T01:24:01.125Z	1eea626f-fbbc-4b56-9ed0-a678fc90b560	INFO	Auth token validated for user:2103
+2026-03-03T01:24:01.383Z	1eea626f-fbbc-4b56-9ed0-a678fc90b560	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:24:01.497Z	1eea626f-fbbc-4b56-9ed0-a678fc90b560	DEBUG	Environment variables loaded: 17 keys
+END RequestId: 1eea626f-fbbc-4b56-9ed0-a678fc90b560
+REPORT RequestId: 1eea626f-fbbc-4b56-9ed0-a678fc90b560	Duration: 1214.00 ms	Billed Duration: 1300 ms	Memory Size: 512 MB	Max Memory Used: 77 MB
+
+START RequestId: 5ae05488-a235-480b-843d-cb9e7f4eef77 Version: $LATEST
+2026-03-03T01:24:02.241Z	5ae05488-a235-480b-843d-cb9e7f4eef77	INFO	Notification queued for delivery
+2026-03-03T01:24:02.418Z	5ae05488-a235-480b-843d-cb9e7f4eef77	INFO	Downstream API responded in 297ms
+END RequestId: 5ae05488-a235-480b-843d-cb9e7f4eef77
+REPORT RequestId: 5ae05488-a235-480b-843d-cb9e7f4eef77	Duration: 551.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 101 MB
+
+START RequestId: 236d58b8-6a83-457c-b1bc-0aaf79642d29 Version: $LATEST
+2026-03-03T01:24:02.811Z	236d58b8-6a83-457c-b1bc-0aaf79642d29	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:24:03.000Z	236d58b8-6a83-457c-b1bc-0aaf79642d29	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: 236d58b8-6a83-457c-b1bc-0aaf79642d29
+REPORT RequestId: 236d58b8-6a83-457c-b1bc-0aaf79642d29	Duration: 524.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 307 MB
+
+START RequestId: fe4c272b-4f4d-4add-bb4a-d05c56d774a7 Version: $LATEST
+2026-03-03T01:24:04.512Z	fe4c272b-4f4d-4add-bb4a-d05c56d774a7	INFO	Processing 137 records from S3 batch
+2026-03-03T01:24:04.658Z	fe4c272b-4f4d-4add-bb4a-d05c56d774a7	INFO	Request validated successfully
+2026-03-03T01:24:04.924Z	fe4c272b-4f4d-4add-bb4a-d05c56d774a7	DEBUG	Environment variables loaded: 6 keys
+2026-03-03T01:24:05.085Z	fe4c272b-4f4d-4add-bb4a-d05c56d774a7	INFO	Transaction 9d2ae57a committed successfully
+2026-03-03T01:24:05.292Z	fe4c272b-4f4d-4add-bb4a-d05c56d774a7	INFO	Transaction d3777b6a committed successfully
+END RequestId: fe4c272b-4f4d-4add-bb4a-d05c56d774a7
+REPORT RequestId: fe4c272b-4f4d-4add-bb4a-d05c56d774a7	Duration: 1377.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 250 MB
+
+START RequestId: 55207538-f855-4556-a36a-1e256a938ceb Version: $LATEST
+2026-03-03T01:24:06.419Z	55207538-f855-4556-a36a-1e256a938ceb	INFO	Transaction 8ea62377 committed successfully
+2026-03-03T01:24:06.530Z	55207538-f855-4556-a36a-1e256a938ceb	INFO	Transaction 9205f240 committed successfully
+2026-03-03T01:24:06.823Z	55207538-f855-4556-a36a-1e256a938ceb	DEBUG	Payload size: 636 bytes
+END RequestId: 55207538-f855-4556-a36a-1e256a938ceb
+REPORT RequestId: 55207538-f855-4556-a36a-1e256a938ceb	Duration: 998.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 183 MB
+
+START RequestId: fb177922-92c2-4bb2-9250-c44e3d285183 Version: $LATEST
+2026-03-03T01:24:07.099Z	fb177922-92c2-4bb2-9250-c44e3d285183	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:24:07.133Z	fb177922-92c2-4bb2-9250-c44e3d285183	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:24:07.308Z	fb177922-92c2-4bb2-9250-c44e3d285183	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:24:07.349Z	fb177922-92c2-4bb2-9250-c44e3d285183	DEBUG	X-Ray subsegment opened: s3-upload
+END RequestId: fb177922-92c2-4bb2-9250-c44e3d285183
+REPORT RequestId: fb177922-92c2-4bb2-9250-c44e3d285183	Duration: 550.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 437 MB
+
+START RequestId: 0925f2f7-4bf9-4948-bf0c-0177fe762b0b Version: $LATEST
+2026-03-03T01:24:08.979Z	0925f2f7-4bf9-4948-bf0c-0177fe762b0b	INFO	Processing 334 records from S3 batch
+2026-03-03T01:24:09.083Z	0925f2f7-4bf9-4948-bf0c-0177fe762b0b	INFO	Processing 253 records from S3 batch
+2026-03-03T01:24:09.334Z	0925f2f7-4bf9-4948-bf0c-0177fe762b0b	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:24:09.583Z	0925f2f7-4bf9-4948-bf0c-0177fe762b0b	INFO	Sending response: HTTP 200 OK
+END RequestId: 0925f2f7-4bf9-4948-bf0c-0177fe762b0b
+REPORT RequestId: 0925f2f7-4bf9-4948-bf0c-0177fe762b0b	Duration: 926.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 349 MB
+
+START RequestId: 210201d4-890c-498f-adbc-f129212f4cd7 Version: $LATEST
+2026-03-03T01:24:11.103Z	210201d4-890c-498f-adbc-f129212f4cd7	INFO	Handler invoked. Event source: S3
+2026-03-03T01:24:11.337Z	210201d4-890c-498f-adbc-f129212f4cd7	DEBUG	DB pool: 16 active / 25 max connections
+2026-03-03T01:24:11.634Z	210201d4-890c-498f-adbc-f129212f4cd7	INFO	Successfully processed order d5079b32
+2026-03-03T01:24:11.889Z	210201d4-890c-498f-adbc-f129212f4cd7	DEBUG	Environment variables loaded: 27 keys
+END RequestId: 210201d4-890c-498f-adbc-f129212f4cd7
+REPORT RequestId: 210201d4-890c-498f-adbc-f129212f4cd7	Duration: 1610.00 ms	Billed Duration: 1700 ms	Memory Size: 512 MB	Max Memory Used: 436 MB
+
+START RequestId: 021450ea-0682-416f-a53d-5e1abdc401a3 Version: $LATEST
+2026-03-03T01:24:13.084Z	021450ea-0682-416f-a53d-5e1abdc401a3	DEBUG	Environment variables loaded: 29 keys
+2026-03-03T01:24:13.116Z	021450ea-0682-416f-a53d-5e1abdc401a3	DEBUG	Environment variables loaded: 17 keys
+2026-03-03T01:24:13.170Z	021450ea-0682-416f-a53d-5e1abdc401a3	INFO	Auth token validated for user:4359
+2026-03-03T01:24:13.245Z	021450ea-0682-416f-a53d-5e1abdc401a3	INFO	Notification queued for delivery
+END RequestId: 021450ea-0682-416f-a53d-5e1abdc401a3
+REPORT RequestId: 021450ea-0682-416f-a53d-5e1abdc401a3	Duration: 743.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 180 MB
+
+START RequestId: 01564e10-680c-48c6-81c0-a4210f677e12 Version: $LATEST
+2026-03-03T01:24:15.003Z	01564e10-680c-48c6-81c0-a4210f677e12	DEBUG	DB pool: 16 active / 25 max connections
+2026-03-03T01:24:15.087Z	01564e10-680c-48c6-81c0-a4210f677e12	DEBUG	DB pool: 6 active / 25 max connections
+2026-03-03T01:24:15.245Z	01564e10-680c-48c6-81c0-a4210f677e12	INFO	Transaction be57e701 committed successfully
+END RequestId: 01564e10-680c-48c6-81c0-a4210f677e12
+REPORT RequestId: 01564e10-680c-48c6-81c0-a4210f677e12	Duration: 756.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 74 MB
+
+START RequestId: 02c59a3d-37f3-4911-82ab-dd23f432dd9a Version: $LATEST
+2026-03-03T01:24:15.669Z	02c59a3d-37f3-4911-82ab-dd23f432dd9a	INFO	Successfully processed order aa56ee4b
+2026-03-03T01:24:15.817Z	02c59a3d-37f3-4911-82ab-dd23f432dd9a	INFO	Processing 412 records from S3 batch
+2026-03-03T01:24:16.065Z	02c59a3d-37f3-4911-82ab-dd23f432dd9a	DEBUG	Payload size: 645 bytes
+END RequestId: 02c59a3d-37f3-4911-82ab-dd23f432dd9a
+REPORT RequestId: 02c59a3d-37f3-4911-82ab-dd23f432dd9a	Duration: 1116.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 363 MB
+
+START RequestId: af39979c-ecfa-480d-8c7c-79187ab5d4e0 Version: $LATEST
+2026-03-03T01:24:16.209Z	af39979c-ecfa-480d-8c7c-79187ab5d4e0	INFO	Cache hit for key: user:1583
+2026-03-03T01:24:16.341Z	af39979c-ecfa-480d-8c7c-79187ab5d4e0	INFO	Writing 51 records to DynamoDB
+2026-03-03T01:24:16.521Z	af39979c-ecfa-480d-8c7c-79187ab5d4e0	INFO	Transaction 61e6af0b committed successfully
+2026-03-03T01:24:16.676Z	af39979c-ecfa-480d-8c7c-79187ab5d4e0	INFO	Downstream API responded in 392ms
+END RequestId: af39979c-ecfa-480d-8c7c-79187ab5d4e0
+REPORT RequestId: af39979c-ecfa-480d-8c7c-79187ab5d4e0	Duration: 940.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 323 MB
+
+START RequestId: 3bc2384a-7683-4342-9269-8bd1991744d1 Version: $LATEST
+2026-03-03T01:24:17.148Z	3bc2384a-7683-4342-9269-8bd1991744d1	INFO	Successfully processed order 1760b390
+2026-03-03T01:24:17.216Z	3bc2384a-7683-4342-9269-8bd1991744d1	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+END RequestId: 3bc2384a-7683-4342-9269-8bd1991744d1
+REPORT RequestId: 3bc2384a-7683-4342-9269-8bd1991744d1	Duration: 851.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 256 MB
+
+START RequestId: ec5e45a6-d52e-4f2a-ad1a-f58beea62be8 Version: $LATEST
+2026-03-03T01:24:19.511Z	ec5e45a6-d52e-4f2a-ad1a-f58beea62be8	INFO	DB connection established in 8ms
+2026-03-03T01:24:19.794Z	ec5e45a6-d52e-4f2a-ad1a-f58beea62be8	INFO	Auth token validated for user:3609
+2026-03-03T01:24:19.826Z	ec5e45a6-d52e-4f2a-ad1a-f58beea62be8	INFO	DB connection established in 395ms
+2026-03-03T01:24:19.933Z	ec5e45a6-d52e-4f2a-ad1a-f58beea62be8	INFO	Handler invoked. Event source: APIGateway
+2026-03-03T01:24:20.036Z	ec5e45a6-d52e-4f2a-ad1a-f58beea62be8	INFO	Successfully processed order f146b7a6
+END RequestId: ec5e45a6-d52e-4f2a-ad1a-f58beea62be8
+REPORT RequestId: ec5e45a6-d52e-4f2a-ad1a-f58beea62be8	Duration: 1199.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 428 MB
+
+START RequestId: d171b5bb-4c20-44dc-821a-c7a3c377daf9 Version: $LATEST
+2026-03-03T01:24:21.105Z	d171b5bb-4c20-44dc-821a-c7a3c377daf9	DEBUG	Payload size: 626 bytes
+2026-03-03T01:24:21.401Z	d171b5bb-4c20-44dc-821a-c7a3c377daf9	DEBUG	DB pool: 16 active / 25 max connections
+2026-03-03T01:24:21.499Z	d171b5bb-4c20-44dc-821a-c7a3c377daf9	INFO	Request validated successfully
+2026-03-03T01:24:21.554Z	d171b5bb-4c20-44dc-821a-c7a3c377daf9	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: d171b5bb-4c20-44dc-821a-c7a3c377daf9
+REPORT RequestId: d171b5bb-4c20-44dc-821a-c7a3c377daf9	Duration: 781.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 196 MB
+
+START RequestId: 8047ad86-bee2-4b7e-95df-114bf2fd93e4 Version: $LATEST
+2026-03-03T01:24:22.087Z	8047ad86-bee2-4b7e-95df-114bf2fd93e4	INFO	Successfully processed order ec12f04e
+2026-03-03T01:24:22.143Z	8047ad86-bee2-4b7e-95df-114bf2fd93e4	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:24:22.385Z	8047ad86-bee2-4b7e-95df-114bf2fd93e4	INFO	Notification queued for delivery
+END RequestId: 8047ad86-bee2-4b7e-95df-114bf2fd93e4
+REPORT RequestId: 8047ad86-bee2-4b7e-95df-114bf2fd93e4	Duration: 1072.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 438 MB
+
+START RequestId: bd2081ce-761b-4383-8f51-f763f1404693 Version: $LATEST
+2026-03-03T01:24:23.817Z	bd2081ce-761b-4383-8f51-f763f1404693	INFO	Successfully processed order 8fe7baf1
+2026-03-03T01:24:24.061Z	bd2081ce-761b-4383-8f51-f763f1404693	INFO	Notification queued for delivery
+2026-03-03T01:24:24.359Z	bd2081ce-761b-4383-8f51-f763f1404693	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:24:24.366Z	bd2081ce-761b-4383-8f51-f763f1404693	DEBUG	DB pool: 14 active / 25 max connections
+2026-03-03T01:24:24.467Z	bd2081ce-761b-4383-8f51-f763f1404693	DEBUG	DB pool: 20 active / 25 max connections
+END RequestId: bd2081ce-761b-4383-8f51-f763f1404693
+REPORT RequestId: bd2081ce-761b-4383-8f51-f763f1404693	Duration: 1053.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 470 MB
+
+START RequestId: 8ac38a7e-c7d3-496f-aca8-3b20e02ed225 Version: $LATEST
+2026-03-03T01:24:25.791Z	8ac38a7e-c7d3-496f-aca8-3b20e02ed225	INFO	Handler invoked. Event source: SQS
+2026-03-03T01:24:25.940Z	8ac38a7e-c7d3-496f-aca8-3b20e02ed225	INFO	Processing 206 records from S3 batch
+2026-03-03T01:24:25.997Z	8ac38a7e-c7d3-496f-aca8-3b20e02ed225	DEBUG	Cache status: size=352 items, hit_rate=65.2%
+2026-03-03T01:24:26.225Z	8ac38a7e-c7d3-496f-aca8-3b20e02ed225	INFO	Cache hit for key: user:3049
+2026-03-03T01:24:26.434Z	8ac38a7e-c7d3-496f-aca8-3b20e02ed225	INFO	Handler invoked. Event source: SNS
+END RequestId: 8ac38a7e-c7d3-496f-aca8-3b20e02ed225
+REPORT RequestId: 8ac38a7e-c7d3-496f-aca8-3b20e02ed225	Duration: 1079.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 423 MB
+
+START RequestId: ce659b9c-62d4-4520-8fcb-2f217613d1ef Version: $LATEST
+2026-03-03T01:24:26.986Z	ce659b9c-62d4-4520-8fcb-2f217613d1ef	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:24:27.050Z	ce659b9c-62d4-4520-8fcb-2f217613d1ef	INFO	Downstream API responded in 376ms
+END RequestId: ce659b9c-62d4-4520-8fcb-2f217613d1ef
+REPORT RequestId: ce659b9c-62d4-4520-8fcb-2f217613d1ef	Duration: 654.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 169 MB
+
+START RequestId: ebf1cb28-b8f9-40e2-94fc-b36e9831f052 Version: $LATEST
+2026-03-03T01:24:28.757Z	ebf1cb28-b8f9-40e2-94fc-b36e9831f052	INFO	DB connection established in 442ms
+2026-03-03T01:24:28.833Z	ebf1cb28-b8f9-40e2-94fc-b36e9831f052	INFO	Downstream API responded in 214ms
+2026-03-03T01:24:29.070Z	ebf1cb28-b8f9-40e2-94fc-b36e9831f052	INFO	Notification queued for delivery
+END RequestId: ebf1cb28-b8f9-40e2-94fc-b36e9831f052
+REPORT RequestId: ebf1cb28-b8f9-40e2-94fc-b36e9831f052	Duration: 830.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 336 MB
+
+START RequestId: 41e7caca-ed22-4a28-8f48-59afc2528a89 Version: $LATEST
+2026-03-03T01:24:29.654Z	41e7caca-ed22-4a28-8f48-59afc2528a89	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:24:29.713Z	41e7caca-ed22-4a28-8f48-59afc2528a89	INFO	Notification queued for delivery
+2026-03-03T01:24:29.862Z	41e7caca-ed22-4a28-8f48-59afc2528a89	INFO	Auth token validated for user:1656
+2026-03-03T01:24:30.148Z	41e7caca-ed22-4a28-8f48-59afc2528a89	INFO	Cache hit for key: user:7616
+2026-03-03T01:24:30.331Z	41e7caca-ed22-4a28-8f48-59afc2528a89	INFO	Downstream API responded in 46ms
+END RequestId: 41e7caca-ed22-4a28-8f48-59afc2528a89
+REPORT RequestId: 41e7caca-ed22-4a28-8f48-59afc2528a89	Duration: 1133.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 190 MB
+
+START RequestId: dabb7a91-d5e9-4825-87d2-d1b16c3187c5 Version: $LATEST
+2026-03-03T01:24:32.396Z	dabb7a91-d5e9-4825-87d2-d1b16c3187c5	INFO	Writing 158 records to DynamoDB
+2026-03-03T01:24:32.572Z	dabb7a91-d5e9-4825-87d2-d1b16c3187c5	INFO	Auth token validated for user:8207
+2026-03-03T01:24:32.801Z	dabb7a91-d5e9-4825-87d2-d1b16c3187c5	INFO	Notification queued for delivery
+2026-03-03T01:24:32.923Z	dabb7a91-d5e9-4825-87d2-d1b16c3187c5	INFO	Writing 103 records to DynamoDB
+2026-03-03T01:24:33.126Z	dabb7a91-d5e9-4825-87d2-d1b16c3187c5	INFO	Auth token validated for user:2093
+END RequestId: dabb7a91-d5e9-4825-87d2-d1b16c3187c5
+REPORT RequestId: dabb7a91-d5e9-4825-87d2-d1b16c3187c5	Duration: 1539.00 ms	Billed Duration: 1600 ms	Memory Size: 512 MB	Max Memory Used: 249 MB
+
+START RequestId: be34d0f0-619f-4e7b-95ee-9952f5f0e636 Version: $LATEST
+2026-03-03T01:24:34.199Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	INFO	Transaction de96729e committed successfully
+2026-03-03T01:24:34.257Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	DEBUG	Payload size: 658 bytes
+2026-03-03T01:24:34.396Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	INFO	Handler invoked. Event source: SQS
+2026-03-03T01:24:34.506Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	INFO	DB connection established in 257ms
+2026-03-03T01:24:34.543Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	INFO	Notification queued for delivery
+{"timestamp": "2026-03-03T01:24:35.138Z", "level": "ERROR", "requestId": "be34d0f0-619f-4e7b-95ee-9952f5f0e636", "functionName": "notification-sender", "message": "MemoryError: Unable to allocate 2.1 GiB for array", "errorType": "MemoryError", "stackTrace": ["Traceback (most recent call last):", "  File \"/var/task/processor.py\", line 112, in process_large_dataset", "    data = np.load(filepath, allow_pickle=True)", "  File \"<__array_function__ internals>\", line 200, in load", "MemoryError: Unable to allocate 2.1 GiB for an array"]}
+2026-03-03T01:24:35.138Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	ERROR	Traceback (most recent call last):
+2026-03-03T01:24:35.138Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	ERROR	  File "/var/task/processor.py", line 112, in process_large_dataset
+2026-03-03T01:24:35.138Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	ERROR	    data = np.load(filepath, allow_pickle=True)
+2026-03-03T01:24:35.138Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	ERROR	  File "<__array_function__ internals>", line 200, in load
+2026-03-03T01:24:35.138Z	be34d0f0-619f-4e7b-95ee-9952f5f0e636	ERROR	MemoryError: Unable to allocate 2.1 GiB for an array
+END RequestId: be34d0f0-619f-4e7b-95ee-9952f5f0e636
+REPORT RequestId: be34d0f0-619f-4e7b-95ee-9952f5f0e636	Duration: 4207.00 ms	Billed Duration: 4300 ms	Memory Size: 512 MB	Max Memory Used: 328 MB
+
+START RequestId: 2b99227c-423e-4763-b02c-570294eea331 Version: $LATEST
+2026-03-03T01:24:35.867Z	2b99227c-423e-4763-b02c-570294eea331	INFO	DB connection established in 150ms
+2026-03-03T01:24:35.919Z	2b99227c-423e-4763-b02c-570294eea331	DEBUG	Payload size: 541 bytes
+END RequestId: 2b99227c-423e-4763-b02c-570294eea331
+REPORT RequestId: 2b99227c-423e-4763-b02c-570294eea331	Duration: 474.00 ms	Billed Duration: 500 ms	Memory Size: 512 MB	Max Memory Used: 129 MB
+
+START RequestId: f77e9c3f-1b60-48a1-81c2-34cc4e4f08a7 Version: $LATEST
+2026-03-03T01:24:36.757Z	f77e9c3f-1b60-48a1-81c2-34cc4e4f08a7	DEBUG	Cache status: size=661 items, hit_rate=94.9%
+2026-03-03T01:24:36.937Z	f77e9c3f-1b60-48a1-81c2-34cc4e4f08a7	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:24:37.120Z	f77e9c3f-1b60-48a1-81c2-34cc4e4f08a7	INFO	Successfully processed order 063e08c8
+2026-03-03T01:24:37.374Z	f77e9c3f-1b60-48a1-81c2-34cc4e4f08a7	DEBUG	Environment variables loaded: 19 keys
+END RequestId: f77e9c3f-1b60-48a1-81c2-34cc4e4f08a7
+REPORT RequestId: f77e9c3f-1b60-48a1-81c2-34cc4e4f08a7	Duration: 913.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 137 MB
+
+START RequestId: bb7b7497-4513-46db-a098-7d2ff6f8acdc Version: $LATEST
+2026-03-03T01:24:39.078Z	bb7b7497-4513-46db-a098-7d2ff6f8acdc	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:24:39.199Z	bb7b7497-4513-46db-a098-7d2ff6f8acdc	INFO	Auth token validated for user:9822
+2026-03-03T01:24:39.213Z	bb7b7497-4513-46db-a098-7d2ff6f8acdc	INFO	Notification queued for delivery
+2026-03-03T01:24:39.454Z	bb7b7497-4513-46db-a098-7d2ff6f8acdc	INFO	Handler invoked. Event source: Kinesis
+2026-03-03T01:24:39.654Z	bb7b7497-4513-46db-a098-7d2ff6f8acdc	INFO	Writing 491 records to DynamoDB
+END RequestId: bb7b7497-4513-46db-a098-7d2ff6f8acdc
+REPORT RequestId: bb7b7497-4513-46db-a098-7d2ff6f8acdc	Duration: 1011.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 290 MB
+
+START RequestId: 10fc3cc9-7f0a-4283-8fe0-47df3bdb5459 Version: $LATEST
+2026-03-03T01:24:41.978Z	10fc3cc9-7f0a-4283-8fe0-47df3bdb5459	DEBUG	DB pool: 16 active / 25 max connections
+2026-03-03T01:24:42.011Z	10fc3cc9-7f0a-4283-8fe0-47df3bdb5459	DEBUG	Environment variables loaded: 20 keys
+END RequestId: 10fc3cc9-7f0a-4283-8fe0-47df3bdb5459
+REPORT RequestId: 10fc3cc9-7f0a-4283-8fe0-47df3bdb5459	Duration: 826.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 80 MB
+
+START RequestId: c558d797-5126-418d-b6a6-a70906a0e13b Version: $LATEST
+2026-03-03T01:24:44.145Z	c558d797-5126-418d-b6a6-a70906a0e13b	INFO	Notification queued for delivery
+2026-03-03T01:24:44.374Z	c558d797-5126-418d-b6a6-a70906a0e13b	DEBUG	Environment variables loaded: 16 keys
+2026-03-03T01:24:44.381Z	c558d797-5126-418d-b6a6-a70906a0e13b	INFO	Request validated successfully
+2026-03-03T01:24:44.631Z	c558d797-5126-418d-b6a6-a70906a0e13b	DEBUG	X-Ray subsegment opened: s3-upload
+END RequestId: c558d797-5126-418d-b6a6-a70906a0e13b
+REPORT RequestId: c558d797-5126-418d-b6a6-a70906a0e13b	Duration: 1135.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 382 MB
+
+START RequestId: 6bc3fd32-4ea3-4c11-ad80-87cbde6c89ea Version: $LATEST
+2026-03-03T01:24:45.594Z	6bc3fd32-4ea3-4c11-ad80-87cbde6c89ea	INFO	Request validated successfully
+2026-03-03T01:24:45.884Z	6bc3fd32-4ea3-4c11-ad80-87cbde6c89ea	INFO	Cache hit for key: user:5911
+2026-03-03T01:24:46.143Z	6bc3fd32-4ea3-4c11-ad80-87cbde6c89ea	INFO	Successfully processed order bd52dc47
+END RequestId: 6bc3fd32-4ea3-4c11-ad80-87cbde6c89ea
+REPORT RequestId: 6bc3fd32-4ea3-4c11-ad80-87cbde6c89ea	Duration: 1314.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 244 MB
+
+START RequestId: 6d422621-d13b-4881-a044-487b7f7432d8 Version: $LATEST
+2026-03-03T01:24:47.400Z	6d422621-d13b-4881-a044-487b7f7432d8	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:24:47.675Z	6d422621-d13b-4881-a044-487b7f7432d8	INFO	Cache hit for key: user:8958
+2026-03-03T01:24:47.938Z	6d422621-d13b-4881-a044-487b7f7432d8	INFO	Writing 402 records to DynamoDB
+END RequestId: 6d422621-d13b-4881-a044-487b7f7432d8
+REPORT RequestId: 6d422621-d13b-4881-a044-487b7f7432d8	Duration: 936.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 269 MB
+
+START RequestId: 6baacace-91c8-4ddf-b208-f321f8da0e01 Version: $LATEST
+2026-03-03T01:24:47.922Z	6baacace-91c8-4ddf-b208-f321f8da0e01	INFO	Processing 139 records from S3 batch
+2026-03-03T01:24:47.970Z	6baacace-91c8-4ddf-b208-f321f8da0e01	DEBUG	DB pool: 2 active / 25 max connections
+2026-03-03T01:24:47.980Z	6baacace-91c8-4ddf-b208-f321f8da0e01	DEBUG	Cache status: size=118 items, hit_rate=67.0%
+2026-03-03T01:24:48.170Z	6baacace-91c8-4ddf-b208-f321f8da0e01	INFO	Handler invoked. Event source: S3
+2026-03-03T01:24:48.306Z	6baacace-91c8-4ddf-b208-f321f8da0e01	INFO	Cache hit for key: user:7841
+END RequestId: 6baacace-91c8-4ddf-b208-f321f8da0e01
+REPORT RequestId: 6baacace-91c8-4ddf-b208-f321f8da0e01	Duration: 865.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 64 MB
+
+START RequestId: a74bf51b-b0a4-42eb-89e6-a331ba1fd0b2 Version: $LATEST
+2026-03-03T01:24:48.707Z	a74bf51b-b0a4-42eb-89e6-a331ba1fd0b2	DEBUG	Cache status: size=178 items, hit_rate=84.9%
+2026-03-03T01:24:48.938Z	a74bf51b-b0a4-42eb-89e6-a331ba1fd0b2	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:24:49.047Z	a74bf51b-b0a4-42eb-89e6-a331ba1fd0b2	INFO	Downstream API responded in 314ms
+END RequestId: a74bf51b-b0a4-42eb-89e6-a331ba1fd0b2
+REPORT RequestId: a74bf51b-b0a4-42eb-89e6-a331ba1fd0b2	Duration: 864.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 416 MB
+
+START RequestId: c5e3cde9-e80b-4a29-bc29-0d993211afe6 Version: $LATEST
+2026-03-03T01:24:50.231Z	c5e3cde9-e80b-4a29-bc29-0d993211afe6	INFO	Writing 39 records to DynamoDB
+2026-03-03T01:24:50.434Z	c5e3cde9-e80b-4a29-bc29-0d993211afe6	INFO	Auth token validated for user:1499
+2026-03-03T01:24:50.562Z	c5e3cde9-e80b-4a29-bc29-0d993211afe6	DEBUG	DB pool: 15 active / 25 max connections
+2026-03-03T01:24:50.660Z	c5e3cde9-e80b-4a29-bc29-0d993211afe6	INFO	Request validated successfully
+2026-03-03T01:24:50.830Z	c5e3cde9-e80b-4a29-bc29-0d993211afe6	DEBUG	DB pool: 5 active / 25 max connections
+END RequestId: c5e3cde9-e80b-4a29-bc29-0d993211afe6
+REPORT RequestId: c5e3cde9-e80b-4a29-bc29-0d993211afe6	Duration: 893.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 396 MB
+
+START RequestId: 9bfe23c4-dcfe-4ee9-95c9-9eb70d8fb4a6 Version: $LATEST
+2026-03-03T01:24:52.516Z	9bfe23c4-dcfe-4ee9-95c9-9eb70d8fb4a6	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:24:52.726Z	9bfe23c4-dcfe-4ee9-95c9-9eb70d8fb4a6	INFO	Writing 329 records to DynamoDB
+2026-03-03T01:24:52.818Z	9bfe23c4-dcfe-4ee9-95c9-9eb70d8fb4a6	INFO	Transaction 84558ecc committed successfully
+END RequestId: 9bfe23c4-dcfe-4ee9-95c9-9eb70d8fb4a6
+REPORT RequestId: 9bfe23c4-dcfe-4ee9-95c9-9eb70d8fb4a6	Duration: 918.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 97 MB
+
+START RequestId: 6acff556-8b27-4ff2-a391-e3070a5b1385 Version: $LATEST
+2026-03-03T01:24:54.849Z	6acff556-8b27-4ff2-a391-e3070a5b1385	DEBUG	DB pool: 13 active / 25 max connections
+2026-03-03T01:24:55.041Z	6acff556-8b27-4ff2-a391-e3070a5b1385	INFO	Writing 423 records to DynamoDB
+END RequestId: 6acff556-8b27-4ff2-a391-e3070a5b1385
+REPORT RequestId: 6acff556-8b27-4ff2-a391-e3070a5b1385	Duration: 669.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 74 MB
+
+START RequestId: bb1844f6-4f84-461b-82d6-d89b02919bd7 Version: $LATEST
+2026-03-03T01:24:56.956Z	bb1844f6-4f84-461b-82d6-d89b02919bd7	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:24:57.245Z	bb1844f6-4f84-461b-82d6-d89b02919bd7	INFO	Successfully processed order 74591748
+END RequestId: bb1844f6-4f84-461b-82d6-d89b02919bd7
+REPORT RequestId: bb1844f6-4f84-461b-82d6-d89b02919bd7	Duration: 585.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 450 MB
+
+START RequestId: f74abd9d-c2c2-4a6f-969b-72554226af9b Version: $LATEST
+2026-03-03T01:24:59.471Z	f74abd9d-c2c2-4a6f-969b-72554226af9b	INFO	Transaction df0e0a36 committed successfully
+2026-03-03T01:24:59.598Z	f74abd9d-c2c2-4a6f-969b-72554226af9b	INFO	Cache hit for key: user:8681
+END RequestId: f74abd9d-c2c2-4a6f-969b-72554226af9b
+REPORT RequestId: f74abd9d-c2c2-4a6f-969b-72554226af9b	Duration: 816.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 175 MB
+
+START RequestId: f1e9bdd6-9269-4dee-a90d-bb99630b7677 Version: $LATEST
+2026-03-03T01:25:01.347Z	f1e9bdd6-9269-4dee-a90d-bb99630b7677	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:25:01.401Z	f1e9bdd6-9269-4dee-a90d-bb99630b7677	DEBUG	Cache status: size=798 items, hit_rate=64.8%
+2026-03-03T01:25:01.677Z	f1e9bdd6-9269-4dee-a90d-bb99630b7677	INFO	Downstream API responded in 5ms
+2026-03-03T01:25:01.848Z	f1e9bdd6-9269-4dee-a90d-bb99630b7677	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:25:01.875Z	f1e9bdd6-9269-4dee-a90d-bb99630b7677	INFO	DB connection established in 268ms
+END RequestId: f1e9bdd6-9269-4dee-a90d-bb99630b7677
+REPORT RequestId: f1e9bdd6-9269-4dee-a90d-bb99630b7677	Duration: 1011.00 ms	Billed Duration: 1100 ms	Memory Size: 512 MB	Max Memory Used: 99 MB
+
+START RequestId: 5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab Version: $LATEST
+2026-03-03T01:25:03.273Z	5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab	INFO	Cache hit for key: user:2009
+2026-03-03T01:25:03.279Z	5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab	INFO	Writing 193 records to DynamoDB
+2026-03-03T01:25:03.491Z	5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab	DEBUG	Cache status: size=462 items, hit_rate=75.2%
+2026-03-03T01:25:03.596Z	5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab	DEBUG	Payload size: 600 bytes
+2026-03-03T01:25:03.888Z	5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab	DEBUG	X-Ray subsegment opened: s3-upload
+END RequestId: 5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab
+REPORT RequestId: 5bf4ad7f-b2e3-469e-b2cb-6c79ba110cab	Duration: 992.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 319 MB
+
+START RequestId: 25d0f423-c29a-4abe-8792-5c04b7e50b8e Version: $LATEST
+2026-03-03T01:25:06.186Z	25d0f423-c29a-4abe-8792-5c04b7e50b8e	INFO	[COLD START] Lambda initialising - loading dependencies...
+2026-03-03T01:25:07.201Z	25d0f423-c29a-4abe-8792-5c04b7e50b8e	DEBUG	[COLD START] Init complete in 1015ms - container ready
+2026-03-03T01:25:07.451Z	25d0f423-c29a-4abe-8792-5c04b7e50b8e	INFO	Cache hit for key: user:5769
+2026-03-03T01:25:07.652Z	25d0f423-c29a-4abe-8792-5c04b7e50b8e	DEBUG	DB pool: 3 active / 25 max connections
+2026-03-03T01:25:07.661Z	25d0f423-c29a-4abe-8792-5c04b7e50b8e	INFO	Successfully processed order 63323f7f
+2026-03-03T01:25:07.771Z	25d0f423-c29a-4abe-8792-5c04b7e50b8e	INFO	Transaction 43bfeda0 committed successfully
+END RequestId: 25d0f423-c29a-4abe-8792-5c04b7e50b8e
+REPORT RequestId: 25d0f423-c29a-4abe-8792-5c04b7e50b8e	Duration: 2024.00 ms	Billed Duration: 2100 ms	Memory Size: 512 MB	Max Memory Used: 304 MB	Init Duration: 1858.00 ms
+
+START RequestId: 07e7728c-7c45-4046-84b8-ed1857a5a4ad Version: $LATEST
+2026-03-03T01:25:09.108Z	07e7728c-7c45-4046-84b8-ed1857a5a4ad	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:09.128Z	07e7728c-7c45-4046-84b8-ed1857a5a4ad	INFO	Request validated successfully
+2026-03-03T01:25:09.134Z	07e7728c-7c45-4046-84b8-ed1857a5a4ad	DEBUG	X-Ray subsegment opened: s3-upload
+END RequestId: 07e7728c-7c45-4046-84b8-ed1857a5a4ad
+REPORT RequestId: 07e7728c-7c45-4046-84b8-ed1857a5a4ad	Duration: 404.00 ms	Billed Duration: 500 ms	Memory Size: 512 MB	Max Memory Used: 86 MB
+
+START RequestId: ca1f187c-5743-43a5-a5e1-f93c709a7638 Version: $LATEST
+2026-03-03T01:25:11.888Z	ca1f187c-5743-43a5-a5e1-f93c709a7638	INFO	Transaction b1d5977b committed successfully
+2026-03-03T01:25:12.165Z	ca1f187c-5743-43a5-a5e1-f93c709a7638	INFO	Handler invoked. Event source: SQS
+2026-03-03T01:25:12.194Z	ca1f187c-5743-43a5-a5e1-f93c709a7638	INFO	Notification queued for delivery
+2026-03-03T01:25:12.239Z	ca1f187c-5743-43a5-a5e1-f93c709a7638	DEBUG	Environment variables loaded: 21 keys
+2026-03-03T01:25:12.442Z	ca1f187c-5743-43a5-a5e1-f93c709a7638	INFO	Cache hit for key: user:5534
+END RequestId: ca1f187c-5743-43a5-a5e1-f93c709a7638
+REPORT RequestId: ca1f187c-5743-43a5-a5e1-f93c709a7638	Duration: 776.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 465 MB
+
+START RequestId: ef92fc0f-40fe-4ccb-8b11-11e606f963b1 Version: $LATEST
+2026-03-03T01:25:13.990Z	ef92fc0f-40fe-4ccb-8b11-11e606f963b1	INFO	Writing 474 records to DynamoDB
+2026-03-03T01:25:14.248Z	ef92fc0f-40fe-4ccb-8b11-11e606f963b1	INFO	Sending response: HTTP 200 OK
+END RequestId: ef92fc0f-40fe-4ccb-8b11-11e606f963b1
+REPORT RequestId: ef92fc0f-40fe-4ccb-8b11-11e606f963b1	Duration: 1150.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 146 MB
+
+START RequestId: 6e15d781-803a-47b1-a4be-270e992760de Version: $LATEST
+2026-03-03T01:25:14.843Z	6e15d781-803a-47b1-a4be-270e992760de	INFO	Auth token validated for user:8321
+2026-03-03T01:25:15.095Z	6e15d781-803a-47b1-a4be-270e992760de	INFO	Downstream API responded in 248ms
+2026-03-03T01:25:15.153Z	6e15d781-803a-47b1-a4be-270e992760de	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:15.259Z	6e15d781-803a-47b1-a4be-270e992760de	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: 6e15d781-803a-47b1-a4be-270e992760de
+REPORT RequestId: 6e15d781-803a-47b1-a4be-270e992760de	Duration: 1221.00 ms	Billed Duration: 1300 ms	Memory Size: 512 MB	Max Memory Used: 446 MB
+
+START RequestId: 8d5789b8-ed50-4b99-996a-f3759cbdf1f7 Version: $LATEST
+2026-03-03T01:25:16.162Z	8d5789b8-ed50-4b99-996a-f3759cbdf1f7	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:16.229Z	8d5789b8-ed50-4b99-996a-f3759cbdf1f7	INFO	Auth token validated for user:4534
+{"timestamp": "2026-03-03T01:25:16.730Z", "level": "ERROR", "requestId": "8d5789b8-ed50-4b99-996a-f3759cbdf1f7", "functionName": "inventory-service", "message": "ImportError: No module named 'pandas' - check Lambda layer configuration", "errorType": "ImportError", "stackTrace": ["Traceback (most recent call last):", "  File \"/var/task/handler.py\", line 3, in <module>", "    import pandas as pd", "ImportError: No module named 'pandas'"]}
+2026-03-03T01:25:16.730Z	8d5789b8-ed50-4b99-996a-f3759cbdf1f7	ERROR	Traceback (most recent call last):
+2026-03-03T01:25:16.730Z	8d5789b8-ed50-4b99-996a-f3759cbdf1f7	ERROR	  File "/var/task/handler.py", line 3, in <module>
+2026-03-03T01:25:16.730Z	8d5789b8-ed50-4b99-996a-f3759cbdf1f7	ERROR	    import pandas as pd
+2026-03-03T01:25:16.730Z	8d5789b8-ed50-4b99-996a-f3759cbdf1f7	ERROR	ImportError: No module named 'pandas'
+END RequestId: 8d5789b8-ed50-4b99-996a-f3759cbdf1f7
+REPORT RequestId: 8d5789b8-ed50-4b99-996a-f3759cbdf1f7	Duration: 393.00 ms	Billed Duration: 400 ms	Memory Size: 512 MB	Max Memory Used: 438 MB
+
+START RequestId: 35a47a72-f0ce-41e3-945a-597302db93bf Version: $LATEST
+2026-03-03T01:25:17.491Z	35a47a72-f0ce-41e3-945a-597302db93bf	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:17.697Z	35a47a72-f0ce-41e3-945a-597302db93bf	INFO	Cache hit for key: user:7866
+END RequestId: 35a47a72-f0ce-41e3-945a-597302db93bf
+REPORT RequestId: 35a47a72-f0ce-41e3-945a-597302db93bf	Duration: 988.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 424 MB
+
+START RequestId: dd15a5bf-ab29-4e8f-9735-dc36c17fd831 Version: $LATEST
+2026-03-03T01:25:20.041Z	dd15a5bf-ab29-4e8f-9735-dc36c17fd831	INFO	Auth token validated for user:3443
+2026-03-03T01:25:20.132Z	dd15a5bf-ab29-4e8f-9735-dc36c17fd831	INFO	Cache hit for key: user:5528
+2026-03-03T01:25:20.372Z	dd15a5bf-ab29-4e8f-9735-dc36c17fd831	DEBUG	Environment variables loaded: 13 keys
+2026-03-03T01:25:20.616Z	dd15a5bf-ab29-4e8f-9735-dc36c17fd831	INFO	Cache hit for key: user:9048
+2026-03-03T01:25:20.657Z	dd15a5bf-ab29-4e8f-9735-dc36c17fd831	INFO	Cache hit for key: user:1616
+END RequestId: dd15a5bf-ab29-4e8f-9735-dc36c17fd831
+REPORT RequestId: dd15a5bf-ab29-4e8f-9735-dc36c17fd831	Duration: 1391.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 445 MB
+
+START RequestId: 27383179-41f4-4848-aff9-15fd74d83cdf Version: $LATEST
+2026-03-03T01:25:20.808Z	27383179-41f4-4848-aff9-15fd74d83cdf	INFO	Downstream API responded in 172ms
+2026-03-03T01:25:20.861Z	27383179-41f4-4848-aff9-15fd74d83cdf	INFO	Writing 127 records to DynamoDB
+2026-03-03T01:25:20.990Z	27383179-41f4-4848-aff9-15fd74d83cdf	DEBUG	Cache status: size=135 items, hit_rate=75.7%
+2026-03-03T01:25:21.080Z	27383179-41f4-4848-aff9-15fd74d83cdf	INFO	Request validated successfully
+2026-03-03T01:25:21.244Z	27383179-41f4-4848-aff9-15fd74d83cdf	INFO	Sending response: HTTP 200 OK
+END RequestId: 27383179-41f4-4848-aff9-15fd74d83cdf
+REPORT RequestId: 27383179-41f4-4848-aff9-15fd74d83cdf	Duration: 797.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 324 MB
+
+START RequestId: 881bfaad-1c46-43ae-8b78-b5d57e6882c4 Version: $LATEST
+2026-03-03T01:25:21.848Z	881bfaad-1c46-43ae-8b78-b5d57e6882c4	INFO	DB connection established in 306ms
+2026-03-03T01:25:21.913Z	881bfaad-1c46-43ae-8b78-b5d57e6882c4	INFO	Writing 87 records to DynamoDB
+2026-03-03T01:25:22.187Z	881bfaad-1c46-43ae-8b78-b5d57e6882c4	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: 881bfaad-1c46-43ae-8b78-b5d57e6882c4
+REPORT RequestId: 881bfaad-1c46-43ae-8b78-b5d57e6882c4	Duration: 1121.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 136 MB
+
+START RequestId: 23149560-ae94-4769-bbf7-dd413299d14b Version: $LATEST
+2026-03-03T01:25:22.631Z	23149560-ae94-4769-bbf7-dd413299d14b	INFO	Cache hit for key: user:2934
+2026-03-03T01:25:22.743Z	23149560-ae94-4769-bbf7-dd413299d14b	INFO	Writing 339 records to DynamoDB
+2026-03-03T01:25:22.790Z	23149560-ae94-4769-bbf7-dd413299d14b	INFO	Notification queued for delivery
+2026-03-03T01:25:22.819Z	23149560-ae94-4769-bbf7-dd413299d14b	INFO	Auth token validated for user:1565
+2026-03-03T01:25:22.837Z	23149560-ae94-4769-bbf7-dd413299d14b	INFO	DB connection established in 248ms
+END RequestId: 23149560-ae94-4769-bbf7-dd413299d14b
+REPORT RequestId: 23149560-ae94-4769-bbf7-dd413299d14b	Duration: 453.00 ms	Billed Duration: 500 ms	Memory Size: 512 MB	Max Memory Used: 68 MB
+
+START RequestId: 71de7530-628e-4cac-8786-735519134a94 Version: $LATEST
+2026-03-03T01:25:23.743Z	71de7530-628e-4cac-8786-735519134a94	DEBUG	Payload size: 728 bytes
+2026-03-03T01:25:23.844Z	71de7530-628e-4cac-8786-735519134a94	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:23.951Z	71de7530-628e-4cac-8786-735519134a94	DEBUG	DB pool: 6 active / 25 max connections
+2026-03-03T01:25:24.140Z	71de7530-628e-4cac-8786-735519134a94	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: 71de7530-628e-4cac-8786-735519134a94
+REPORT RequestId: 71de7530-628e-4cac-8786-735519134a94	Duration: 923.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 154 MB
+
+START RequestId: d3df4777-e6fc-43ac-bdef-d2fdee69d205 Version: $LATEST
+2026-03-03T01:25:24.588Z	d3df4777-e6fc-43ac-bdef-d2fdee69d205	INFO	Downstream API responded in 138ms
+2026-03-03T01:25:24.676Z	d3df4777-e6fc-43ac-bdef-d2fdee69d205	INFO	DB connection established in 236ms
+END RequestId: d3df4777-e6fc-43ac-bdef-d2fdee69d205
+REPORT RequestId: d3df4777-e6fc-43ac-bdef-d2fdee69d205	Duration: 581.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 222 MB
+
+START RequestId: e3cb7365-f76d-43d2-97b3-ce78b5958d18 Version: $LATEST
+2026-03-03T01:25:25.293Z	e3cb7365-f76d-43d2-97b3-ce78b5958d18	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:25.421Z	e3cb7365-f76d-43d2-97b3-ce78b5958d18	INFO	Auth token validated for user:4033
+2026-03-03T01:25:25.593Z	e3cb7365-f76d-43d2-97b3-ce78b5958d18	INFO	Cache hit for key: user:7612
+2026-03-03T01:25:25.598Z	e3cb7365-f76d-43d2-97b3-ce78b5958d18	INFO	Sending response: HTTP 200 OK
+END RequestId: e3cb7365-f76d-43d2-97b3-ce78b5958d18
+REPORT RequestId: e3cb7365-f76d-43d2-97b3-ce78b5958d18	Duration: 713.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 474 MB
+
+START RequestId: 412805bb-e90f-4914-9b20-8af59afb0bd0 Version: $LATEST
+2026-03-03T01:25:27.252Z	412805bb-e90f-4914-9b20-8af59afb0bd0	DEBUG	DB pool: 10 active / 25 max connections
+2026-03-03T01:25:27.326Z	412805bb-e90f-4914-9b20-8af59afb0bd0	INFO	Notification queued for delivery
+2026-03-03T01:25:27.605Z	412805bb-e90f-4914-9b20-8af59afb0bd0	INFO	Handler invoked. Event source: EventBridge
+2026-03-03T01:25:27.684Z	412805bb-e90f-4914-9b20-8af59afb0bd0	INFO	Writing 358 records to DynamoDB
+END RequestId: 412805bb-e90f-4914-9b20-8af59afb0bd0
+REPORT RequestId: 412805bb-e90f-4914-9b20-8af59afb0bd0	Duration: 929.00 ms	Billed Duration: 1000 ms	Memory Size: 512 MB	Max Memory Used: 161 MB
+
+START RequestId: e444944e-4982-444e-ac0e-d1c786717c5d Version: $LATEST
+2026-03-03T01:25:29.685Z	e444944e-4982-444e-ac0e-d1c786717c5d	INFO	Handler invoked. Event source: SNS
+2026-03-03T01:25:29.928Z	e444944e-4982-444e-ac0e-d1c786717c5d	INFO	Transaction 280cb15e committed successfully
+END RequestId: e444944e-4982-444e-ac0e-d1c786717c5d
+REPORT RequestId: e444944e-4982-444e-ac0e-d1c786717c5d	Duration: 664.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 189 MB
+
+START RequestId: 19aaec23-0a52-4c50-b8fe-6f1e94f80a5c Version: $LATEST
+2026-03-03T01:25:30.325Z	19aaec23-0a52-4c50-b8fe-6f1e94f80a5c	DEBUG	Starting batch processor: chunk_size=100
+2026-03-03T01:25:30.621Z	19aaec23-0a52-4c50-b8fe-6f1e94f80a5c	INFO	Writing 151 records to DynamoDB
+2026-03-03T01:25:30.842Z	19aaec23-0a52-4c50-b8fe-6f1e94f80a5c	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:30.851Z	19aaec23-0a52-4c50-b8fe-6f1e94f80a5c	DEBUG	DB pool: 18 active / 25 max connections
+2026-03-03T01:25:30.955Z	19aaec23-0a52-4c50-b8fe-6f1e94f80a5c	INFO	Auth token validated for user:6277
+END RequestId: 19aaec23-0a52-4c50-b8fe-6f1e94f80a5c
+REPORT RequestId: 19aaec23-0a52-4c50-b8fe-6f1e94f80a5c	Duration: 1338.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 422 MB
+
+START RequestId: 83bbc9d2-ab3f-4627-a000-ef3cecc95c96 Version: $LATEST
+2026-03-03T01:25:31.729Z	83bbc9d2-ab3f-4627-a000-ef3cecc95c96	INFO	Notification queued for delivery
+2026-03-03T01:25:31.948Z	83bbc9d2-ab3f-4627-a000-ef3cecc95c96	DEBUG	Environment variables loaded: 8 keys
+2026-03-03T01:25:32.173Z	83bbc9d2-ab3f-4627-a000-ef3cecc95c96	INFO	Cache hit for key: user:4927
+END RequestId: 83bbc9d2-ab3f-4627-a000-ef3cecc95c96
+REPORT RequestId: 83bbc9d2-ab3f-4627-a000-ef3cecc95c96	Duration: 883.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 373 MB
+
+START RequestId: 3385f7d2-b7cf-4f40-99e5-744908cd4cff Version: $LATEST
+2026-03-03T01:25:34.243Z	3385f7d2-b7cf-4f40-99e5-744908cd4cff	INFO	Request validated successfully
+2026-03-03T01:25:34.413Z	3385f7d2-b7cf-4f40-99e5-744908cd4cff	INFO	DB connection established in 326ms
+END RequestId: 3385f7d2-b7cf-4f40-99e5-744908cd4cff
+REPORT RequestId: 3385f7d2-b7cf-4f40-99e5-744908cd4cff	Duration: 540.00 ms	Billed Duration: 600 ms	Memory Size: 512 MB	Max Memory Used: 194 MB
+
+START RequestId: bed45c57-0219-44b4-af38-253ae879c282 Version: $LATEST
+2026-03-03T01:25:35.779Z	bed45c57-0219-44b4-af38-253ae879c282	DEBUG	Cache status: size=307 items, hit_rate=87.0%
+2026-03-03T01:25:35.963Z	bed45c57-0219-44b4-af38-253ae879c282	INFO	Downstream API responded in 323ms
+2026-03-03T01:25:36.013Z	bed45c57-0219-44b4-af38-253ae879c282	DEBUG	Cache status: size=165 items, hit_rate=74.4%
+2026-03-03T01:25:36.028Z	bed45c57-0219-44b4-af38-253ae879c282	DEBUG	Payload size: 776 bytes
+END RequestId: bed45c57-0219-44b4-af38-253ae879c282
+REPORT RequestId: bed45c57-0219-44b4-af38-253ae879c282	Duration: 720.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 285 MB
+
+START RequestId: dcee84b1-9610-4738-bb13-3a7e0ac47b68 Version: $LATEST
+2026-03-03T01:25:36.263Z	dcee84b1-9610-4738-bb13-3a7e0ac47b68	DEBUG	Payload size: 361 bytes
+2026-03-03T01:25:36.427Z	dcee84b1-9610-4738-bb13-3a7e0ac47b68	INFO	Cache hit for key: user:3048
+2026-03-03T01:25:36.430Z	dcee84b1-9610-4738-bb13-3a7e0ac47b68	INFO	Processing 141 records from S3 batch
+2026-03-03T01:25:36.583Z	dcee84b1-9610-4738-bb13-3a7e0ac47b68	INFO	Handler invoked. Event source: SQS
+2026-03-03T01:25:36.701Z	dcee84b1-9610-4738-bb13-3a7e0ac47b68	DEBUG	Payload size: 77 bytes
+END RequestId: dcee84b1-9610-4738-bb13-3a7e0ac47b68
+REPORT RequestId: dcee84b1-9610-4738-bb13-3a7e0ac47b68	Duration: 841.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 434 MB
+
+START RequestId: 2a3f1871-137a-440e-8eca-6f4b704594e5 Version: $LATEST
+2026-03-03T01:25:37.149Z	2a3f1871-137a-440e-8eca-6f4b704594e5	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:25:37.322Z	2a3f1871-137a-440e-8eca-6f4b704594e5	DEBUG	Environment variables loaded: 19 keys
+2026-03-03T01:25:37.361Z	2a3f1871-137a-440e-8eca-6f4b704594e5	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:25:37.647Z	2a3f1871-137a-440e-8eca-6f4b704594e5	DEBUG	Environment variables loaded: 25 keys
+END RequestId: 2a3f1871-137a-440e-8eca-6f4b704594e5
+REPORT RequestId: 2a3f1871-137a-440e-8eca-6f4b704594e5	Duration: 891.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 379 MB
+
+START RequestId: fef53f9c-c4a1-4b0b-b2d2-f44f21b6a627 Version: $LATEST
+2026-03-03T01:25:39.051Z	fef53f9c-c4a1-4b0b-b2d2-f44f21b6a627	INFO	Cache hit for key: user:9168
+2026-03-03T01:25:39.121Z	fef53f9c-c4a1-4b0b-b2d2-f44f21b6a627	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: fef53f9c-c4a1-4b0b-b2d2-f44f21b6a627
+REPORT RequestId: fef53f9c-c4a1-4b0b-b2d2-f44f21b6a627	Duration: 822.00 ms	Billed Duration: 900 ms	Memory Size: 512 MB	Max Memory Used: 102 MB
+
+START RequestId: 4218ffe3-1d48-4177-8a76-36838319ad2b Version: $LATEST
+2026-03-03T01:25:41.387Z	4218ffe3-1d48-4177-8a76-36838319ad2b	INFO	Cache hit for key: user:3339
+2026-03-03T01:25:41.568Z	4218ffe3-1d48-4177-8a76-36838319ad2b	INFO	Cache hit for key: user:3574
+2026-03-03T01:25:41.719Z	4218ffe3-1d48-4177-8a76-36838319ad2b	INFO	Downstream API responded in 370ms
+2026-03-03T01:25:41.908Z	4218ffe3-1d48-4177-8a76-36838319ad2b	INFO	Request validated successfully
+END RequestId: 4218ffe3-1d48-4177-8a76-36838319ad2b
+REPORT RequestId: 4218ffe3-1d48-4177-8a76-36838319ad2b	Duration: 1279.00 ms	Billed Duration: 1300 ms	Memory Size: 512 MB	Max Memory Used: 300 MB
+
+START RequestId: 296700af-4732-4896-95b0-50ff6f1be3ba Version: $LATEST
+2026-03-03T01:25:42.433Z	296700af-4732-4896-95b0-50ff6f1be3ba	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:25:42.580Z	296700af-4732-4896-95b0-50ff6f1be3ba	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:25:42.850Z	296700af-4732-4896-95b0-50ff6f1be3ba	INFO	Request validated successfully
+2026-03-03T01:25:43.013Z	296700af-4732-4896-95b0-50ff6f1be3ba	INFO	Auth token validated for user:9468
+END RequestId: 296700af-4732-4896-95b0-50ff6f1be3ba
+REPORT RequestId: 296700af-4732-4896-95b0-50ff6f1be3ba	Duration: 1410.00 ms	Billed Duration: 1500 ms	Memory Size: 512 MB	Max Memory Used: 461 MB
+
+START RequestId: 84fe0d27-8f1d-4cda-bbe0-86d06ec09055 Version: $LATEST
+2026-03-03T01:25:44.760Z	84fe0d27-8f1d-4cda-bbe0-86d06ec09055	INFO	Processing 114 records from S3 batch
+2026-03-03T01:25:44.762Z	84fe0d27-8f1d-4cda-bbe0-86d06ec09055	DEBUG	Environment variables loaded: 15 keys
+2026-03-03T01:25:44.982Z	84fe0d27-8f1d-4cda-bbe0-86d06ec09055	DEBUG	Environment variables loaded: 26 keys
+2026-03-03T01:25:45.202Z	84fe0d27-8f1d-4cda-bbe0-86d06ec09055	DEBUG	Starting batch processor: chunk_size=100
+END RequestId: 84fe0d27-8f1d-4cda-bbe0-86d06ec09055
+REPORT RequestId: 84fe0d27-8f1d-4cda-bbe0-86d06ec09055	Duration: 1332.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 460 MB
+
+START RequestId: 70ee1991-f838-4c6f-b231-2ec8dc794979 Version: $LATEST
+2026-03-03T01:25:47.606Z	70ee1991-f838-4c6f-b231-2ec8dc794979	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:25:47.755Z	70ee1991-f838-4c6f-b231-2ec8dc794979	INFO	Processing 97 records from S3 batch
+2026-03-03T01:25:47.993Z	70ee1991-f838-4c6f-b231-2ec8dc794979	INFO	Handler invoked. Event source: EventBridge
+2026-03-03T01:25:48.177Z	70ee1991-f838-4c6f-b231-2ec8dc794979	INFO	Request validated successfully
+2026-03-03T01:25:48.476Z	70ee1991-f838-4c6f-b231-2ec8dc794979	INFO	Cache hit for key: user:1863
+END RequestId: 70ee1991-f838-4c6f-b231-2ec8dc794979
+REPORT RequestId: 70ee1991-f838-4c6f-b231-2ec8dc794979	Duration: 1356.00 ms	Billed Duration: 1400 ms	Memory Size: 512 MB	Max Memory Used: 385 MB
+
+START RequestId: 3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c Version: $LATEST
+2026-03-03T01:25:48.991Z	3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c	INFO	Request validated successfully
+2026-03-03T01:25:49.031Z	3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c	DEBUG	Env: production | Region: eu-west-1 | Version: $LATEST
+2026-03-03T01:25:49.235Z	3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c	DEBUG	X-Ray subsegment opened: s3-upload
+2026-03-03T01:25:49.294Z	3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c	INFO	Sending response: HTTP 200 OK
+2026-03-03T01:25:49.444Z	3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c	INFO	Transaction f82804b2 committed successfully
+END RequestId: 3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c
+REPORT RequestId: 3f8a6b51-a017-4ae7-8bd4-65540cdb2e5c	Duration: 772.00 ms	Billed Duration: 800 ms	Memory Size: 512 MB	Max Memory Used: 166 MB
+
+START RequestId: 337f2eca-c17e-4360-86f1-95c9dd2feadb Version: $LATEST
+2026-03-03T01:25:50.889Z	337f2eca-c17e-4360-86f1-95c9dd2feadb	INFO	DB connection established in 101ms
+2026-03-03T01:25:50.951Z	337f2eca-c17e-4360-86f1-95c9dd2feadb	DEBUG	Payload size: 432 bytes
+2026-03-03T01:25:51.167Z	337f2eca-c17e-4360-86f1-95c9dd2feadb	INFO	Writing 403 records to DynamoDB
+2026-03-03T01:25:51.456Z	337f2eca-c17e-4360-86f1-95c9dd2feadb	INFO	DB connection established in 106ms
+END RequestId: 337f2eca-c17e-4360-86f1-95c9dd2feadb
+REPORT RequestId: 337f2eca-c17e-4360-86f1-95c9dd2feadb	Duration: 1111.00 ms	Billed Duration: 1200 ms	Memory Size: 512 MB	Max Memory Used: 291 MB
+
+START RequestId: f8f8256c-9a07-4caa-8111-da11766ff2ce Version: $LATEST
+2026-03-03T01:25:52.922Z	f8f8256c-9a07-4caa-8111-da11766ff2ce	INFO	Request validated successfully
+2026-03-03T01:25:52.993Z	f8f8256c-9a07-4caa-8111-da11766ff2ce	INFO	Notification queued for delivery
+END RequestId: f8f8256c-9a07-4caa-8111-da11766ff2ce
+REPORT RequestId: f8f8256c-9a07-4caa-8111-da11766ff2ce	Duration: 636.00 ms	Billed Duration: 700 ms	Memory Size: 512 MB	Max Memory Used: 133 MB
